@@ -76,7 +76,6 @@ INTEGER FUNCTION asad_findreaction( react1,react2,products,                    &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1, ONLY: jprb, jpim
 IMPLICIT NONE
 
 INTEGER, INTENT(IN)    :: nr, idx_in(nr), ns, np

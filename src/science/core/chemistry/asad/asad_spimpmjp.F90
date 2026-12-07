@@ -128,7 +128,6 @@ SUBROUTINE forward_euler(n_points, f, f_initial, f_min, nonzero_map, spfj)
 USE asad_mod,            ONLY: cdt, jpcspf, fdot, spfjsize_max
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,            ONLY: jprb, jpim
 
 IMPLICIT NONE
 
@@ -171,7 +170,6 @@ USE asad_mod,            ONLY: jpcspf, nlf
 USE asad_mod,            ONLY: prod, slos
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,            ONLY: jprb, jpim
 
 IMPLICIT NONE
 
@@ -216,7 +214,6 @@ SUBROUTINE calc_error_norm(n_points,error_norm,f,f_incr,f_min)
 USE asad_mod,            ONLY: jpcspf
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,            ONLY: jprb, jpim
 
 IMPLICIT NONE
 
@@ -259,7 +256,6 @@ USE asad_sparse_vars,   ONLY: setup_spfuljac, spfuljac, spresolv2, splinslv2
 USE ukca_config_specification_mod, ONLY: ukca_config
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,           ONLY: jprb, jpim
 USE umPrintMgr,         ONLY: printstatus, PrStatus_Oper, PrStatus_Diag,       &
                               umMessage, umPrint
 USE errormessagelength_mod, ONLY: errormessagelength

@@ -76,7 +76,6 @@ USE ukca_config_constants_mod, ONLY: avc => avogadro, zboltz => boltzmann
 USE ukca_setup_indices,      ONLY: mm_gas, mhno3,                              &
                                    nmascondnnaccsol, nmascondnncorsol
 
-USE parkind1,   ONLY: jpim, jprb      ! DrHook
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

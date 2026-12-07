@@ -39,7 +39,6 @@ USE umPrintMgr,       ONLY: umPrint, umMessage
 USE ukca_constants,   ONLY: m_c, m_c5h8, m_ch3oh, m_ch4, m_dms,                &
                             m_me2co, m_monoterp, m_n, m_nh3, m_no,             &
                             m_no2, m_s, m_so2
-USE parkind1,         ONLY: jpim, jprb     ! DrHook
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

@@ -79,7 +79,6 @@ SUBROUTINE fastjx_sphere(gmu,rz,amf2,l1_)
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1, ONLY: jprb, jpim
 IMPLICIT NONE
 
 INTEGER, INTENT(IN)  :: l1_                   ! Number of levels

@@ -54,7 +54,6 @@ USE ukca_config_specification_mod, ONLY: i_liss_merlivat, i_wanninkhof,        &
 USE ukca_missing_data_mod, ONLY: imdi
 USE ereport_mod,     ONLY: ereport
 USE umPrintMgr, ONLY: umMessage, umPrint, PrintStatus, PrStatus_Diag
-USE parkind1,        ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

@@ -170,7 +170,6 @@ USE ukca_setup_indices,   ONLY: mh2so4, msec_org, msec_orgi,                   &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,             ONLY: jprb, jpim
 USE ereport_mod,          ONLY: ereport
 USE ukca_types_mod,       ONLY: log_small
 USE umPrintMgr, ONLY: umMessage, umPrint

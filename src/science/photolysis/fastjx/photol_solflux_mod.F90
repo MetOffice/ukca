@@ -50,7 +50,6 @@ SUBROUTINE photol_solflux(current_time, tau, lookup, solcyc, x)
 USE fastjx_data, ONLY: solcyc_av, solcyc_ts, n_solcyc_av, n_solcyc_ts
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1, ONLY: jprb, jpim
 
 IMPLICIT NONE
 

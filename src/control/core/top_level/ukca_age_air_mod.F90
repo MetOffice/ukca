@@ -37,7 +37,6 @@ USE ukca_config_specification_mod, ONLY: ukca_config, i_age_reset_by_level
 
 USE ereport_mod,            ONLY: ereport
 USE errormessagelength_mod, ONLY: errormessagelength
-USE parkind1,               ONLY: jprb, jpim
 USE ukca_tracers_mod,       ONLY: n_tracers
 USE UmPrintMgr,             ONLY: umPrint
 

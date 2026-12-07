@@ -55,9 +55,6 @@ USE ukca_calc_md_mdt_nd_mod,         ONLY:                                     &
 USE ukca_config_specification_mod,   ONLY:                                     &
     glomap_variables_climatology
 
-USE parkind1,                        ONLY:                                     &
-    jprb,                                                                      &
-    jpim
 
 USE ukca_mode_setup,                 ONLY:                                     &
     nmodes

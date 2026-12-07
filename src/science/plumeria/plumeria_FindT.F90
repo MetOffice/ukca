@@ -53,7 +53,6 @@ USE plumeria_functions_mod, ONLY: plumeria_psat, plumeria_h_a, plumeria_cp_a,  &
 USE umPrintMgr,             ONLY: umPrint, umMessage
 USE ereport_mod,            ONLY: ereport
 USE errormessagelength_mod, ONLY: errormessagelength
-USE parkind1,               ONLY: jpim, jprb      ! DrHook
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 
@@ -207,7 +206,6 @@ USE plumeria_functions_mod, ONLY: plumeria_psat, plumeria_h_a, plumeria_h_i,   &
 USE umPrintMgr,             ONLY: umPrint, umMessage
 USE ereport_mod,            ONLY: ereport
 USE errormessagelength_mod, ONLY: errormessagelength
-USE parkind1,               ONLY: jpim, jprb      ! DrHook
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

@@ -77,7 +77,6 @@ USE ukca_um_dissoc_mod,        ONLY: strat_photol_init, strat_photol_dealloc
 ! UM profiling and error handling
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,                 ONLY: jprb, jpim
 
 IMPLICIT NONE
 
@@ -165,7 +164,7 @@ REAL                    :: r_secs_per_step
 ! read twice)
 LOGICAL, SAVE           :: l_ukca_photin_called = .FALSE.
 
-! DrHook variables
+! Vernier variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='PHOTOL_CTL'

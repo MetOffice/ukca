@@ -9,7 +9,6 @@
 ! *****************************COPYRIGHT*******************************
 MODULE calcjs_mod
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 
@@ -62,7 +61,6 @@ USE ukca_tbjs_mod,  ONLY:    tabj2a   , tabj2b   , tabj3    ,                  &
 USE ukca_parpho_mod, ONLY: jplev, jpchi, jps90, jpchin,                        &
                            jptem, jpo3p, jps90,                                &
                            szamax, tmin, tmax, o3min, o3max
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

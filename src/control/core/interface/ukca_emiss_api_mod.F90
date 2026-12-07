@@ -46,7 +46,6 @@ USE ukca_error_mod,        ONLY: maxlen_message, maxlen_procname,              &
 ! UM specific modules
 USE ereport_mod,           ONLY: ereport
 USE errormessagelength_mod, ONLY: errormessagelength
-USE parkind1,              ONLY: jpim, jprb      ! DrHook
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

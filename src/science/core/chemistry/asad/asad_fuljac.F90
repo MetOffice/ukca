@@ -90,7 +90,6 @@ USE asad_mod,        ONLY: cdt, ctype, deriv, dpd, dpw,                        &
                            ntrf, ntrho2, ntro3, ntroh, ntrno,                  &
                            nzjac1, prk, y, ztabpd,                             &
                            jpspec, jpcspf
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

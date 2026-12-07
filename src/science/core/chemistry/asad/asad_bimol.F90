@@ -82,7 +82,6 @@ USE asad_mod,        ONLY: t, t300, specf, spb, ab, rk, tnd, p,                &
 USE asad_findreaction_mod, ONLY: asad_findreaction
 USE ukca_config_specification_mod, ONLY: ukca_config
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE ukca_um_legacy_mod, ONLY: exp_v, powr_v, oneover_v

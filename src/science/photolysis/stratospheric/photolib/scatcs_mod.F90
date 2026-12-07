@@ -9,7 +9,6 @@
 ! *****************************COPYRIGHT*******************************
 MODULE scatcs_mod
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
@@ -36,7 +35,6 @@ CHARACTER(LEN=*), PARAMETER, PRIVATE :: ModuleName='SCATCS_MOD'
 
 CONTAINS
 SUBROUTINE scatcs(jpwav,scs,wavenm)
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

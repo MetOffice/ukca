@@ -9,7 +9,6 @@
 ! *****************************COPYRIGHT*******************************
 MODULE fill_spectra_mod
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
@@ -44,7 +43,6 @@ USE ukca_crossec_mod, ONLY: accl4, ach2o, acl2o2, amcfm, acnita,               &
   apna , acof2, acofcl, ach3br, af12b1, af13b1, qeno2,                         &
   quanta, ach4 , wavecm, wavenm, aobro, ahono,                                 &
   amena, achbr3, adbrm
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

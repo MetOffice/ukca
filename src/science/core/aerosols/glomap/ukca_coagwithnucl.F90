@@ -180,7 +180,6 @@ USE ukca_setup_indices, ONLY: nmascoagsuintr12,                                &
 USE ukca_mode_check_artefacts_mod, ONLY: ukca_mode_check_mdt
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,         ONLY: jprb, jpim
 USE ukca_solvecoagnucl_v_mod, ONLY: ukca_solvecoagnucl_v
 USE ukca_types_mod,   ONLY: logical_32
 

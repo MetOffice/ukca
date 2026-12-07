@@ -49,7 +49,6 @@ SUBROUTINE update_emdiagstruct (                                               &
 
 USE ukca_um_legacy_mod,     ONLY: get_emdiag_stash, sf, UKCA_diag_sect
 USE ereport_mod,            ONLY: ereport
-USE parkind1,               ONLY: jpim,  jprb     ! DrHook
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE errormessagelength_mod, ONLY: errormessagelength

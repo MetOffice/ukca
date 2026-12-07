@@ -44,9 +44,6 @@ USE ereport_mod,                     ONLY:                                     &
 USE errormessagelength_mod,          ONLY:                                     &
     errormessagelength
 
-USE parkind1,                        ONLY:                                     &
-    jpim,                                                                      &
-    jprb
 
 USE ukca_mode_setup,                 ONLY:                                     &
     ukca_mode_suss_4mode,                                                      &

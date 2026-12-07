@@ -90,9 +90,6 @@ USE nlsizes_namelist_mod,            ONLY:                                     &
     rows,                                                                      &
     model_levels
 
-USE parkind1,                        ONLY:                                     &
-    jpim,                                                                      &
-    jprb
 
 USE ukca_drydiam_field_mod,          ONLY:                                     &
     drydiam

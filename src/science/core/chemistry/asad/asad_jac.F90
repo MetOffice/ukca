@@ -95,7 +95,6 @@ USE asad_mod, ONLY: ctype, dpd, dpw, ej, f, jpcspf, jpif, jpfm,                &
                     ndepd, ndepw, njacx1, njacx2, njacx3, njcgrp,              &
                     nltr3, nltrf, nmpjac, nodd, npjac1, nspi,                  &
                     ntr3, ntrf, peps, prk, y
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

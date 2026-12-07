@@ -84,7 +84,6 @@ USE ukca_constants,   ONLY: pi
 USE ukca_config_constants_mod, ONLY: boltzmann
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,         ONLY: jprb, jpim
 IMPLICIT NONE
 !
 ! Subroutine interface

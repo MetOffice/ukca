@@ -113,7 +113,6 @@ USE ukca_radaer_lfric_saved_mod,       ONLY: ukca_radaer_lfric
 
 USE ukca_radaer_prepare_mod,           ONLY: ukca_radaer_prepare
 
-USE parkind1,                          ONLY: jpim, jprb
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

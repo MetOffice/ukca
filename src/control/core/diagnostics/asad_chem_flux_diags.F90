@@ -41,7 +41,6 @@ USE asad_mod,         ONLY: advt, dpd, dpw, fpsc1, fpsc2,                      &
                             jpspec, jpbk, jptk, jppj, jphk, jpnr, jpctr
 USE ukca_tropopause,  ONLY: L_stratosphere
 USE ukca_cspecies,    ONLY: c_species
-USE parkind1,         ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE ereport_mod,      ONLY: ereport

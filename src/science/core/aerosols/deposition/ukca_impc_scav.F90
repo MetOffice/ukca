@@ -54,7 +54,6 @@ SUBROUTINE ukca_mode_imscavcoff(verbose)
 USE umPrintMgr,         ONLY: umPrint, umMessage
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,           ONLY: jprb, jpim
 
 IMPLICIT NONE
 
@@ -413,7 +412,6 @@ USE ukca_setup_indices, ONLY:                                                  &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,           ONLY: jprb, jpim
 USE ukca_config_specification_mod, ONLY: glomap_config, glomap_variables
 
 IMPLICIT NONE

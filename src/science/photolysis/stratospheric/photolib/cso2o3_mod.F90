@@ -9,7 +9,6 @@
 ! *****************************COPYRIGHT*******************************
 MODULE cso2o3_mod
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
@@ -37,7 +36,6 @@ CONTAINS
 SUBROUTINE cso2o3(ao2sr,ao3,tempc,tspo2,jw,jpwav)
 USE acso3w_mod, ONLY: acso3w
 USE acssrw_mod, ONLY: acssrw
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

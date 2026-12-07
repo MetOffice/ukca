@@ -32,9 +32,6 @@ SUBROUTINE glomap_clim_calc_aird ( n_points, p_theta_levels_1d,                &
 USE chemistry_constants_mod,         ONLY:                                     &
     boltzmann
 
-USE parkind1,                        ONLY:                                     &
-    jprb,                                                                      &
-    jpim
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca

@@ -54,7 +54,6 @@ USE ukca_config_specification_mod, ONLY: ukca_config
 USE ukca_constants,        ONLY: c_oh, c_o3, c_no3, c_ho2
 USE ukca_environment_fields_mod, ONLY: o3_offline, oh_offline,                 &
                            no3_offline, ho2_offline
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE ereport_mod, ONLY: ereport

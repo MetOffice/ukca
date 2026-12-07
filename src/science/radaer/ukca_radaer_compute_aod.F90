@@ -63,7 +63,6 @@ SUBROUTINE ukca_radaer_compute_aod(                                            &
       npd_profile,  npd_layer, npd_aerosol_mode, npd_aod_wavel                 &
    )
 
-USE parkind1, ONLY: jpim, jprb
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE conversions_mod, ONLY: pi

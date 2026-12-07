@@ -52,9 +52,6 @@ USE glomap_clim_calc_rh_frac_clear_mod, ONLY:                                  &
 USE glomap_clim_option_mod,             ONLY:                                  &
     i_glomap_clim_setup
 
-USE parkind1,                           ONLY:                                  &
-    jprb,                                                                      &
-    jpim
 
 USE ukca_calc_drydiam_mod,              ONLY:                                  &
     ukca_calc_drydiam

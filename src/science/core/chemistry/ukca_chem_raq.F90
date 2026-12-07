@@ -387,7 +387,6 @@ USE asad_mod,           ONLY: jphk
 USE ukca_config_specification_mod, ONLY: ukca_config
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,           ONLY: jprb, jpim
 
 IMPLICIT NONE
 

@@ -43,9 +43,6 @@ USE asad_mod,                ONLY:                                             &
     speci,                                                                     &
     jpdd
 
-USE parkind1,                ONLY:                                             &
-    jprb,                                                                      &
-    jpim
 
 USE ukca_config_specification_mod, ONLY:                                       &
     ukca_config

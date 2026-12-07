@@ -42,7 +42,6 @@ SUBROUTINE ukca_ddeprt(p_fieldda, bl_levels, i_day_number, i_mon, i_hour,      &
 USE ukca_um_legacy_mod, ONLY: vkman
 USE ukca_constants,     ONLY: pi_over_180, fxb, fxc
 USE asad_mod, ONLY: depvel, jpdd
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

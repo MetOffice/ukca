@@ -46,7 +46,6 @@ CONTAINS
 SUBROUTINE asad_fyself(n_points)
 
 USE asad_mod,        ONLY: qa, rk, nstst, nlstst, nspi, jpnr
-USE parkind1,        ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

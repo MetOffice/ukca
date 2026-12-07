@@ -253,9 +253,6 @@ USE ereport_mod,                             ONLY:                             &
 USE errormessagelength_mod,                  ONLY:                             &
     errormessagelength
 
-USE parkind1,                                ONLY:                             &
-    jprb,                                                                      &
-    jpim
 
 USE ukca_ageing_mod,                         ONLY:                             &
     ukca_ageing

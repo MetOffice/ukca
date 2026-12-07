@@ -57,7 +57,6 @@ USE ukca_diagnostics_type_mod, ONLY: diagnostics_type
 USE ukca_diagnostics_output_mod, ONLY: update_diagnostics_2d_real,             &
                                        update_diagnostics_3d_real
 USE ukca_error_mod, ONLY: maxlen_message, maxlen_procname
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

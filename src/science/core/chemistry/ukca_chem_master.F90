@@ -48,7 +48,6 @@ USE asad_mod,           ONLY: jddepc, jddept, jpctr, jpspec, jpro2, jpcspf,    &
                               jpbk, jptk, jppj, jphk, jpnr, jpdd, jpdw
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,    ONLY: jprb, jpim
 USE ereport_mod, ONLY: ereport
 USE errormessagelength_mod, ONLY: errormessagelength
 USE umPrintMgr,  ONLY: umPrint, umMessage, PrintStatus, PrStatus_Min

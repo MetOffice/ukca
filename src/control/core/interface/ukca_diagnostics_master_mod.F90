@@ -84,7 +84,6 @@ SUBROUTINE create_master_diagnostics_list(error_code_ptr, error_message,       &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,  ONLY: jprb, jpim
 
 IMPLICIT NONE
 
@@ -215,7 +214,6 @@ USE asad_flux_dat,      ONLY: asad_chemical_fluxes, stashcode_ukca_chem_diag
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,  ONLY: jprb, jpim
 
 IMPLICIT NONE
 

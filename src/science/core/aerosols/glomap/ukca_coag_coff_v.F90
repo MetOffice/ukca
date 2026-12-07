@@ -169,7 +169,6 @@ SUBROUTINE ukca_coag_coff_v(nv,mask,ri,rj,vi,vj,rhoi,rhoj,                     &
 USE ukca_constants,     ONLY: pi
 USE ukca_types_mod,     ONLY: log_small
 USE ukca_config_constants_mod, ONLY: boltzmann
-USE parkind1,           ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

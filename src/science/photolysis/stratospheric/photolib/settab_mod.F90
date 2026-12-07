@@ -9,7 +9,6 @@
 ! *****************************COPYRIGHT*******************************
 MODULE settab_mod
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
@@ -47,7 +46,6 @@ USE ei2_mod,      ONLY: ei2
 USE ei3_mod,      ONLY: ei3
 USE isrchfgt_mod, ONLY: isrchfgt
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

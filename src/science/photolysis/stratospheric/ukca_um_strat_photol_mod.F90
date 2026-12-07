@@ -28,7 +28,6 @@ MODULE ukca_um_strat_photol_mod
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1, ONLY: jprb, jpim
 
 USE umPrintMgr, ONLY: umMessage, umPrint, PrintStatus,                         &
                       PrStatus_Normal, PrStatus_Oper

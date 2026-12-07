@@ -29,7 +29,6 @@ MODULE ukca_phot2d
 USE ukca_flupj_mod,      ONLY: ukca_flupj
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,            ONLY: jprb, jpim
 
 USE photol_constants_mod, ONLY: pi_over_180 => const_pi_over_180
 

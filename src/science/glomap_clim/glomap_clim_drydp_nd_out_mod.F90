@@ -69,9 +69,6 @@ USE ukca_calc_md_mdt_nd_mod,         ONLY:                                     &
 USE ukca_config_specification_mod,   ONLY:                                     &
     glomap_variables_climatology
 
-USE parkind1,                        ONLY:                                     &
-    jpim,                                                                      &
-    jprb
 
 #if !defined(LFRIC)
 USE ukca_drydiam_field_mod,          ONLY:                                     &

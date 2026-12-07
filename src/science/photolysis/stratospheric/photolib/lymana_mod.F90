@@ -9,7 +9,6 @@
 ! *****************************COPYRIGHT*******************************
 MODULE lymana_mod
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
@@ -41,7 +40,6 @@ SUBROUTINE lymana(tspo2,tabj2,tabjh2o,tabjch4,quanta,jo)
 USE ukca_parpho_mod, ONLY: jplev, jpchi, jpchin,                               &
                            jpwav, jptem, jpo3p
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

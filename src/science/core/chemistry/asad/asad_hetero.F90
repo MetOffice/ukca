@@ -58,7 +58,6 @@ USE ukca_chem_offline, ONLY: nwet_constant
 USE ukca_fdiss_constant_mod, ONLY: ukca_fdiss_constant
 USE ukca_config_constants_mod,  ONLY: rho_water, avogadro
 USE ukca_constants,  ONLY: m_air, H_plus
-USE parkind1,        ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE ereport_mod,     ONLY: ereport

@@ -51,9 +51,6 @@ USE errormessagelength_mod, ONLY:                                              &
 USE glomap_clim_option_mod, ONLY:                                              &
     i_glomap_clim_setup
 
-USE parkind1,               ONLY:                                              &
-    jprb,                                                                      &
-    jpim
 
 USE ukca_mode_setup,        ONLY:                                              &
     cp_su,                                                                     &

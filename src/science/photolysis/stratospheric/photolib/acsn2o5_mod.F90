@@ -9,7 +9,6 @@
 ! *****************************COPYRIGHT*******************************
 MODULE acsn2o5_mod
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
@@ -45,7 +44,6 @@ CHARACTER(LEN=*), PARAMETER, PRIVATE :: ModuleName='ACSN2O5_MOD'
 
 CONTAINS
 SUBROUTINE acsn2o5(t,jpwav,wavenm,an2o5)
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

@@ -68,7 +68,6 @@ MODULE ukca_setup_indices
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1, ONLY: jprb, jpim
 IMPLICIT NONE
 
 INTEGER :: ntraer     ! # of aerosol advected tracers

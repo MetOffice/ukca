@@ -78,7 +78,6 @@ USE fastjx_data, ONLY: amf2, atau, atau0, dm_3d, dm_block,                     &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1, ONLY: jprb, jpim
 USE fastjx_extral_mod, ONLY: fastjx_extral
 USE fastjx_jratet_mod, ONLY: fastjx_jratet
 USE fastjx_opmie_mod, ONLY: fastjx_opmie

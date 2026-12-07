@@ -44,7 +44,6 @@ USE plumeria_functions_mod, ONLY: plumeria_psat, plumeria_AirTemp,             &
 USE plumeria_FindT_mod,     ONLY: plumeria_FindT
 USE conversions_mod,        ONLY: pi
 USE comorph_constants_mod,  ONLY: R_dry, R_vap, gravity
-USE parkind1,               ONLY: jpim, jprb      ! DrHook
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

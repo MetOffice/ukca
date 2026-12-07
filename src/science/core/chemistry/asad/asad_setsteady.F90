@@ -94,7 +94,6 @@ USE asad_mod, ONLY: ctype, h_in_ss,                                            &
                     n_in_ss, nspi,                                             &
                     nssi, nsspi, nsspt, nssri, nssrt, nssrx, nsst,             &
                     o1d_in_ss, o3p_in_ss, speci
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE ereport_mod, ONLY: ereport

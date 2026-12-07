@@ -118,7 +118,6 @@ SUBROUTINE ukca_solvecoagnucl_v(nv,mask,a,b,c,nd,dtz,deln)
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1, ONLY: jprb, jpim
 USE ereport_mod, ONLY: ereport
 USE ukca_types_mod, ONLY: integer_32, logical_32
 USE umPrintMgr, ONLY:                                                          &

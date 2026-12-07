@@ -58,7 +58,6 @@ SUBROUTINE ukca_ingridg(nbins,mbsmall,mblarge,mbmid,mblo,mbhi)
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1, ONLY: jprb, jpim
 IMPLICIT NONE
 
 ! Subroutine interface

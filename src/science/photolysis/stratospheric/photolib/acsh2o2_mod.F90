@@ -9,7 +9,6 @@
 ! *****************************COPYRIGHT*******************************
 MODULE acsh2o2_mod
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
@@ -35,7 +34,6 @@ CHARACTER(LEN=*), PARAMETER, PRIVATE :: ModuleName='ACSH2O2_MOD'
 
 CONTAINS
 SUBROUTINE acsh2o2(temp,jpwav,wavenm,ah2o2)
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

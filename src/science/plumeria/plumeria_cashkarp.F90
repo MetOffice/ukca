@@ -65,7 +65,6 @@ SUBROUTINE plumeria_cashkarpqs(y, dydx, x, x_out, h_in, yscal, h_out, hnext)
   ! ---------------------------------------------------------------------
 
 USE plumeria_derivs_mod,       ONLY: plumeria_derivs
-USE parkind1,                  ONLY: jpim, jprb      ! DrHook
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 
@@ -139,7 +138,6 @@ SUBROUTINE plumeria_cashkarp(y_in, dydx, x, h, yout, yerr)
   ! ---------------------------------------------------------------------
 
 USE plumeria_derivs_mod,   ONLY: plumeria_derivs
-USE parkind1,              ONLY: jpim, jprb      ! DrHook
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

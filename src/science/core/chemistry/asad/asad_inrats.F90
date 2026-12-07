@@ -82,7 +82,6 @@ USE asad_mod,             ONLY: o1d_in_ss, o3p_in_ss, n_in_ss, h_in_ss,        &
                                 jpctr, jpspec, jpro2
 USE ukca_chem_defs_mod,   ONLY: chch_defs
 USE ukca_config_specification_mod, ONLY: ukca_config
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE ereport_mod, ONLY: ereport
@@ -325,7 +324,6 @@ USE asad_mod,             ONLY: ab, advt, specf, at, ctype,                    &
 USE ukca_chem_defs_mod,   ONLY: ratb_defs, ratt_defs,                          &
                                 ratj_defs, rath_defs
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE ereport_mod, ONLY: ereport

@@ -200,7 +200,6 @@ SUBROUTINE ukca_ddepaer (nbox,nbudaer,nd,md,mdt,                               &
 !
 !----------------------------------------------------------------------
 
-USE parkind1,                ONLY: jpim, jprb
 USE ukca_dcoff_par_av_k_mod, ONLY: ukca_dcoff_par_av_k
 
 USE ukca_config_specification_mod, ONLY: glomap_variables

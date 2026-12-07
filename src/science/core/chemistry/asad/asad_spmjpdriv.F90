@@ -108,7 +108,6 @@ SUBROUTINE asad_spmjpdriv(ix,jy,nlev,n_points)
 USE asad_mod, ONLY: cdt, f, jpcspf, jpspec, ltrig,                             &
                     ncsteps, ncsteps_factor, nitfg, speci, y
 USE ukca_config_specification_mod, ONLY: ukca_config
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE ereport_mod, ONLY: ereport

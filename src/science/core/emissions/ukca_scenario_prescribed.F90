@@ -71,7 +71,6 @@ USE ukca_scenario_common_mod, ONLY: ich2br2, i_cfcl3, i_cf2cl2, i_cf2clcfcl2,  &
 USE umPrintMgr, ONLY: umMessage, umPrint, PrintStatus, PrStatus_Oper
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,          ONLY: jprb, jpim
 IMPLICIT NONE
 
 INTEGER, INTENT(IN)      :: n_lbc_specs            ! Number of lower BC species

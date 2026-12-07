@@ -77,7 +77,6 @@ USE ukca_mode_setup,    ONLY:                                                  &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1, ONLY: jprb, jpim
 USE umPrintMgr, ONLY: umMessage
 
 IMPLICIT NONE
@@ -363,7 +362,6 @@ USE ukca_mode_setup,    ONLY:                                                  &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1, ONLY: jprb, jpim
 USE ukca_types_mod, ONLY: logical_32
 
 IMPLICIT NONE

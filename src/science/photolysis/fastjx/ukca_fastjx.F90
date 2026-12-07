@@ -87,7 +87,6 @@ USE umPrintMgr,              ONLY: umMessage, umPrint, PrintStatus,            &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,                ONLY: jprb, jpim
 USE fastjx_set_aer_mod,      ONLY: fastjx_set_aer
 USE fastjx_solar2_mod,       ONLY: fastjx_solar2
 USE fastjx_photoj_mod,       ONLY: fastjx_photoj

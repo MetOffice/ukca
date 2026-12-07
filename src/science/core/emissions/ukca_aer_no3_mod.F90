@@ -41,7 +41,6 @@ SUBROUTINE aer_no3_2bindu (row_length, rows, nlevs, ptsphy, nssmodes,          &
 
 USE ukca_um_legacy_mod,   ONLY: drep, rho_dust => rhop
 USE ukca_constants,       ONLY: rpi => pi
-USE parkind1,             ONLY: jpim, jprb      ! DrHook
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
@@ -290,7 +289,6 @@ SUBROUTINE aer_no3_6bindu (row_length, rows, nlevs, ptsphy, nssmodes,          &
 
 USE ukca_um_legacy_mod,   ONLY: drep, rho_dust => rhop
 USE ukca_constants,       ONLY: rpi => pi
-USE parkind1,             ONLY: jpim, jprb      ! DrHook
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
@@ -567,7 +565,6 @@ SUBROUTINE aer_no3_ukcadu (row_length, rows, nlevs, ptsphy, nssmodes,          &
                            ptdu, ptss, pthno3, ptno3)
 
 USE ukca_constants,       ONLY: rpi => pi
-USE parkind1,             ONLY: jpim, jprb      ! DrHook
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

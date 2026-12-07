@@ -74,7 +74,6 @@ USE ukca_environment_fields_mod, ONLY: atmospheric_co2,                        &
                                        atmospheric_o2,                         &
                                        atmospheric_ch4
 USE ukca_constants, ONLY: c_co2, c_h2, c_n2, c_o2, c_ch4
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE ereport_mod, ONLY: ereport

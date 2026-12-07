@@ -51,7 +51,6 @@ USE ukca_constants,  ONLY: rhour_per_day, rsec_per_hour,  pi, pi_over_180,     &
                            recip_pi_over_180, fxb, fxc
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1, ONLY: jprb, jpim
 USE umPrintMgr, ONLY: umMessage, umPrint, PrintStatus, PrStatus_Diag
 
 USE ukca_time_mod, ONLY: i_day_number

@@ -120,7 +120,6 @@ CONTAINS
 !---------------------------------------------------------------------------
 SUBROUTINE ukca_em_struct_init(emissions)
 
-USE parkind1,             ONLY: jpim, jprb      ! DrHook
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 
@@ -184,7 +183,6 @@ END SUBROUTINE ukca_em_struct_init
 ! ------------------------------------------------------------------------
 SUBROUTINE ukca_copy_emiss_struct(srce, targ)
 
-USE parkind1,             ONLY: jpim, jprb      ! DrHook
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

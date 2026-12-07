@@ -111,7 +111,6 @@ USE asad_mod, ONLY: specf, frpx, jpcspf, jpfrpx, jpmsp, jpspec,                &
                     reorder, spfjsize_max, maxterms, maxfterms,                &
                     nposterms, nnegterms, nfracterms, posterms, negterms,      &
                     fracterms, base_tracer, ffrac, ztabpd, total
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE ereport_mod, ONLY: ereport
@@ -457,7 +456,6 @@ USE asad_mod, ONLY: ctype, deriv, dpd, dpw, f, jpcspf, jpfm, jpif, jpmsp,      &
                     nmsjac, nodd, nsjac1, nstst, ntro3, prk, spfjsize_max,     &
                     nposterms, nnegterms, nfracterms, posterms, negterms,      &
                     fracterms, base_tracer, ffrac, y, total
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 
@@ -595,7 +593,6 @@ SUBROUTINE splinslv2(n_points, bb, xx, min_pivot, max_val,                     &
                      nonzero_map_unordered, modified_map, spfj)
 
 USE asad_mod, ONLY: jpcspf, spfjsize_max, total
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 
@@ -747,7 +744,6 @@ SUBROUTINE spresolv2(n_points, bb, xx, min_pivot, modified_map, spfj, max_val)
 ! Part (d) determine x, apply transpose(P) to z, P'z = x
 
 USE asad_mod, ONLY: jpcspf, reorder, spfjsize_max
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

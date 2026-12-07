@@ -50,7 +50,6 @@ USE ukca_um_legacy_mod,    ONLY: gg => g
 USE ukca_constants,        ONLY: c_no2, c_n
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,              ONLY: jprb, jpim
 USE asad_chem_flux_diags,  ONLY: L_asad_use_chem_diags,                        &
     L_asad_use_light_diags_tot, L_asad_use_light_diags_c2c,                    &
     L_asad_use_light_diags_c2g, L_asad_use_light_diags_N,                      &

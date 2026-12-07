@@ -53,7 +53,6 @@ SUBROUTINE ukca_scenario_ctl(n_boundary_vals, lbc_spec,                        &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,              ONLY: jprb, jpim
 USE ereport_mod,           ONLY: ereport
 USE umPrintMgr, ONLY: umPrint, umMessage, PrStatus_Oper, PrintStatus
 USE ukca_config_specification_mod, ONLY: ukca_config,                          &

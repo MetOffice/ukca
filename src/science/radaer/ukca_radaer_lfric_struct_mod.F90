@@ -160,7 +160,6 @@ SUBROUTINE allocate_radaer_lfric_struct(ukca_radaer, glomap_variables)
 ! and number of components configured in the GLOMAP setup routine.
 
 USE ukca_mode_setup, ONLY: nmodes, ncp_max, cp_no3, glomap_variables_type
-USE parkind1,        ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

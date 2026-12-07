@@ -9,7 +9,6 @@
 ! *****************************COPYRIGHT*******************************
 MODULE acsh2so4_mod
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
@@ -36,7 +35,6 @@ CHARACTER(LEN=*), PARAMETER, PRIVATE :: ModuleName='ACSH2SO4_MOD'
 CONTAINS
 SUBROUTINE acsh2so4(ah2so4)
 USE ukca_parpho_mod, ONLY: jpwav
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

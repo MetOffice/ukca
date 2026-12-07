@@ -94,7 +94,6 @@ USE ukca_config_constants_mod, ONLY: avogadro
 USE ukca_constants, ONLY: mmw
 USE ukca_um_legacy_mod, ONLY: umErf
 
-USE parkind1,               ONLY: jpim, jprb      ! DrHook
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

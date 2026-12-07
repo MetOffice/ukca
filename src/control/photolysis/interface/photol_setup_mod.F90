@@ -149,7 +149,6 @@ USE ukca_error_mod,        ONLY: maxlen_message, maxlen_procname,              &
                                  errcode_value_missing, error_report
 USE umPrintMgr,            ONLY: umMessage, umPrint
 
-USE parkind1,               ONLY: jpim, jprb      ! DrHook
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

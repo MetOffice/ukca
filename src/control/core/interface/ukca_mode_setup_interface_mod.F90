@@ -37,9 +37,6 @@ SUBROUTINE ukca_mode_setup_interface ( i_mode_setup_in,                        &
 USE common_mode_setup_interface_mod, ONLY:                                     &
     common_mode_setup_interface
 
-USE parkind1,                        ONLY:                                     &
-    jpim,                                                                      &
-    jprb
 
 USE ukca_config_specification_mod,   ONLY:                                     &
     glomap_variables

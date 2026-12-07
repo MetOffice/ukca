@@ -44,7 +44,6 @@ SUBROUTINE ukca_wdeprt(p_fieldda,model_levels,drain,crain,t,lat,tstep,wetrt,   &
 USE asad_mod, ONLY: ddhr, dhr, kd298, k298, jpdw
 USE ukca_um_legacy_mod, ONLY: exp_v, log_v
 USE ukca_config_constants_mod, ONLY: rmol
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

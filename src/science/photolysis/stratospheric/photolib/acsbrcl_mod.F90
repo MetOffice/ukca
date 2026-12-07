@@ -9,7 +9,6 @@
 ! *****************************COPYRIGHT*******************************
 MODULE acsbrcl_mod
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
@@ -39,7 +38,6 @@ CONTAINS
 
 SUBROUTINE acsbrcl(temp,jpwav,wavenm,abrcl)
 USE ukca_config_constants_mod, ONLY: boltzmann
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

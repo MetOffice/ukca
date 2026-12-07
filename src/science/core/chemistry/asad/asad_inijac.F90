@@ -68,7 +68,6 @@ USE asad_mod,        ONLY: specf, ctype, jpfm, jppjac, jpmsp,                  &
                            nstst, ntrho2, ntrno, ntro3, ntroh,                 &
                            nzjac1, o3p_in_ss, speci,                           &
                            jpspec, jpcspf, jpnr
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE ereport_mod, ONLY: ereport

@@ -42,7 +42,6 @@ SUBROUTINE ukca_radaer_prepare(                                                &
       ukca_modal_number )
 
 USE chemistry_constants_mod, ONLY: boltzmann
-USE parkind1, ONLY: jpim, jprb
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

@@ -9,7 +9,6 @@
 ! *****************************COPYRIGHT*******************************
 MODULE quanto1d_mod
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
@@ -36,7 +35,6 @@ CHARACTER(LEN=*), PARAMETER, PRIVATE :: ModuleName='QUANTO1D_MOD'
 
 CONTAINS
 SUBROUTINE quanto1d(t,jpwav,wavenm,qeo1d)
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

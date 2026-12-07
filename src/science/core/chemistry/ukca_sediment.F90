@@ -41,7 +41,6 @@ SUBROUTINE ukca_sediment(rows, row_length, model_levels,                       &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1, ONLY: jprb, jpim
 IMPLICIT NONE
 
 ! Subroutine interface

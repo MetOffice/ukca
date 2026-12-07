@@ -57,9 +57,6 @@ USE glomap_clim_calc_md_mdt_nd_mod,     ONLY:                                  &
 USE glomap_clim_calc_rh_frac_clear_mod, ONLY:                                  &
     glomap_clim_calc_rh_frac_clear
 
-USE parkind1,                           ONLY:                                  &
-    jpim,                                                                      &
-    jprb
 
 USE ukca_calc_drydiam_mod,              ONLY:                                  &
     ukca_calc_drydiam

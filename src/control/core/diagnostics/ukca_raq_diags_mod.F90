@@ -51,7 +51,6 @@ USE ukca_chem_raq,   ONLY: ndd_o3,   ndd_no2,    ndd_hono2,  ndd_h2o2,         &
 
 USE get_noy_mod,  ONLY: get_noy
 USE get_nmvoc_mod,  ONLY: get_nmvoc
-USE parkind1, ONLY: jprb,  jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

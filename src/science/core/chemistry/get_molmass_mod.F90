@@ -53,7 +53,6 @@ USE ukca_constants,  ONLY: m_br, m_brcl, m_bro, m_brono2, m_c, m_c2h4,         &
                            m_meco2h, m_hoch2cho, m_mp
 
 USE ereport_mod,     ONLY: ereport
-USE parkind1,        ONLY: jpim,  jprb     ! DrHook
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE errormessagelength_mod, ONLY: errormessagelength

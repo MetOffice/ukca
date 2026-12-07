@@ -72,7 +72,6 @@ USE fastjx_data,    ONLY: atau0, lpar, m2_, n_, w_
 USE ereport_mod,    ONLY: ereport
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,       ONLY: jprb, jpim
 USE errormessagelength_mod, ONLY: errormessagelength
 USE fastjx_miesct_mod, ONLY: fastjx_miesct
 IMPLICIT NONE

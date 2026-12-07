@@ -45,7 +45,6 @@ USE ukca_config_specification_mod, ONLY: ukca_config
 USE ukca_tropopause,   ONLY: tropopause_level
 USE ukca_cspecies,     ONLY: n_o3, n_o3s, n_hono2
 USE ukca_constants,    ONLY: c_n, c_hno3
-USE parkind1,          ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

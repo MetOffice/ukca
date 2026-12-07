@@ -120,7 +120,6 @@ USE asad_mod,            ONLY: prod, slos, y, rk, prk,                         &
                                nuni, nspi, ngrp, nprdx1,                       &
                                nprdx2, nprdx3, ntabfp, frpx,                   &
                                nldepx, nnfrp, jpspec, jpnr
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

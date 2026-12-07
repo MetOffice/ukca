@@ -34,7 +34,6 @@ USE ukca_config_specification_mod, ONLY: glomap_variables
 USE errormessagelength_mod, ONLY: errormessagelength
 USE ereport_mod,            ONLY: ereport
 USE umPrintMgr,             ONLY: umPrint, umMessage
-USE parkind1,               ONLY: jprb, jpim      ! for Dr Hook tracing
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

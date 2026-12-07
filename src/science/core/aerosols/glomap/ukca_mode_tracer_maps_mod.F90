@@ -55,7 +55,6 @@ SUBROUTINE ukca_aero_tracer_init()
 
 USE ereport_mod,               ONLY: ereport
 USE errormessagelength_mod,    ONLY: errormessagelength
-USE parkind1,                  ONLY: jprb, jpim
 USE ukca_tracers_mod,          ONLY: all_tracers_names, n_tracers
 
 USE ukca_config_specification_mod, ONLY: glomap_variables
@@ -69,7 +68,6 @@ USE umprintmgr,                ONLY: umprint, ummessage, printstatus,          &
                                      prstatus_diag
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,                  ONLY: jprb, jpim
 
 IMPLICIT NONE
 
@@ -212,7 +210,6 @@ INTEGER FUNCTION arrayloc(ch_arr,ch_test)
 ! all leading and trailing white space
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,             ONLY: jprb, jpim
 
 IMPLICIT NONE
 

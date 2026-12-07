@@ -54,7 +54,6 @@ SUBROUTINE asad_trimol(n_points)
 
 USE asad_mod,        ONLY: rk, at, ntrkx, spt, t300, t, peps,                  &
                            tnd, f, wp, specf, jpcspf, jptk
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE ukca_um_legacy_mod, ONLY: exp_v, powr_v, oneover_v

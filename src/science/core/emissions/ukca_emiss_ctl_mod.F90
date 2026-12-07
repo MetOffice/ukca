@@ -121,7 +121,6 @@ USE asad_chem_flux_diags, ONLY: L_asad_use_chem_diags, L_asad_use_light_ems,   &
 USE ereport_mod,          ONLY: ereport
 USE errormessagelength_mod, ONLY: errormessagelength
 
-USE parkind1,             ONLY: jpim, jprb      ! DrHook
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 
@@ -1296,7 +1295,6 @@ SUBROUTINE regrid_jules_emi(                                                   &
   row_length, rows, land_points, land_index,                                   &
   emission, land_fraction, emission_2D)
 
-USE parkind1,             ONLY: jpim, jprb      ! DrHook
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

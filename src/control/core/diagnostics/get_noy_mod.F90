@@ -48,7 +48,6 @@ USE ukca_cspecies,          ONLY: c_species, n_no, n_no3, n_no2, n_n2o5,       &
                                   n_rnc2h4, n_rnc3h6
 USE ereport_mod,            ONLY: ereport
 USE errormessagelength_mod, ONLY: errormessagelength
-USE parkind1,               ONLY: jpim,  jprb     ! DrHook
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

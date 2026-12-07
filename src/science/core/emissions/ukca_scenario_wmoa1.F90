@@ -56,7 +56,6 @@ USE ukca_scenario_common_mod, ONLY: ich2br2, in2o, ich4, ico2, ih2,            &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,         ONLY: jprb, jpim
 USE ereport_mod,      ONLY: ereport
 
 USE errormessagelength_mod, ONLY: errormessagelength

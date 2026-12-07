@@ -70,7 +70,6 @@ SUBROUTINE ukca_radaer_band_average(                                           &
 USE ereport_mod, ONLY: ereport
 USE errormessagelength_mod, ONLY: errormessagelength
 
-USE parkind1, ONLY: jpim, jprb
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE conversions_mod, ONLY: pi

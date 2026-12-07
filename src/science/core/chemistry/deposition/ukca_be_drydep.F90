@@ -37,7 +37,6 @@ SUBROUTINE ukca_be_drydep(k, n_pnts, nlev_with_ddep2, dryrt, odryrt)
 
 USE asad_mod,          ONLY:  ndepd, nldepd, jpspec, jpdd
 USE ukca_config_specification_mod, ONLY: ukca_config
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

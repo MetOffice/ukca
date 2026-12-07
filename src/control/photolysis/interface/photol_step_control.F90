@@ -87,7 +87,6 @@ USE ukca_error_mod, ONLY: maxlen_message, maxlen_procname, error_report,       &
 ! Dr Hook modules
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,            ONLY: jprb, jpim
 
 IMPLICIT NONE
 

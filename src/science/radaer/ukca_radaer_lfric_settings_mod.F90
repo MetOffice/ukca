@@ -62,9 +62,6 @@ USE ukca_radaer_lfric_struct_mod,      ONLY:                                   &
     ukca_radaer_lfric_struct,                                                  &
     allocate_radaer_lfric_struct
 
-USE parkind1,                          ONLY:                                   &
-    jpim,                                                                      &
-    jprb
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca

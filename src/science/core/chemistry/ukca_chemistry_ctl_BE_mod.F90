@@ -88,7 +88,6 @@ USE ukca_config_specification_mod, ONLY: ukca_config
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,             ONLY: jprb, jpim
 USE ereport_mod,          ONLY: ereport
 USE umPrintMgr,           ONLY: umMessage, umPrint, PrintStatus, PrStatus_Oper
 
@@ -417,7 +416,6 @@ USE umPrintMgr,          ONLY: umPrint, umMessage
 USE ereport_mod,         ONLY: ereport
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,            ONLY: jprb, jpim
 IMPLICIT NONE
 
 INTEGER, INTENT(IN) :: theta_field_size  ! No of points
@@ -652,7 +650,6 @@ USE asad_mod, ONLY: jpspec
 USE ukca_um_legacy_mod, ONLY: oneover_v
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,        ONLY: jprb, jpim
 IMPLICIT NONE
 
 INTEGER, INTENT(IN) :: nr                            ! No. reactions

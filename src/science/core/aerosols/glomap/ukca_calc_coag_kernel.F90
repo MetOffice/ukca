@@ -163,7 +163,6 @@ USE ukca_mode_setup, ONLY:                                                     &
     mode_cor_insol,                                                            &
     mode_sup_insol
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE ukca_types_mod, ONLY: log_small

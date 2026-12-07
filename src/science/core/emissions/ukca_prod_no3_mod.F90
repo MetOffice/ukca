@@ -56,7 +56,6 @@ USE ukca_mode_tracer_maps_mod,     ONLY: mmr_index, nmr_index
 USE ereport_mod,              ONLY: ereport
 USE errormessagelength_mod,   ONLY: errormessagelength
 
-USE parkind1,   ONLY: jpim, jprb      ! DrHook
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 
@@ -794,7 +793,6 @@ USE ukca_config_defs_mod,          ONLY: n_mode_tracers
 
 USE ukca_config_specification_mod, ONLY: glomap_config, glomap_variables
 
-USE parkind1,   ONLY: jpim, jprb      ! DrHook
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 
@@ -1223,7 +1221,6 @@ USE ukca_mode_setup,           ONLY: nmodes
 USE ukca_config_defs_mod,      ONLY: n_mode_tracers
 USE asad_mod,                  ONLY: jpctr
 
-USE parkind1, ONLY: jpim, jprb      ! DrHook
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

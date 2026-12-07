@@ -9,7 +9,6 @@
 ! *****************************COPYRIGHT*******************************
 MODULE isrchfgt_mod
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
@@ -41,7 +40,6 @@ CHARACTER(LEN=*), PARAMETER, PRIVATE :: ModuleName='ISRCHFGT_MOD'
 
 CONTAINS
 INTEGER FUNCTION isrchfgt(n,xx,x)
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

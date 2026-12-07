@@ -84,7 +84,6 @@ SUBROUTINE fastjx_miesct(fj,fjt,fjb, pomega,fz,ztau,zflux,rfl,u0,nd)
 USE fastjx_data, ONLY: w_, m_, m2_, n_, emu, wt
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1, ONLY: jprb, jpim
 IMPLICIT NONE
 
 INTEGER, INTENT(IN)  :: nd                 ! no of depth pts for scattering

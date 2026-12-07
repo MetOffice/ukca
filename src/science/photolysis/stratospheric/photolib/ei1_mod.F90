@@ -9,7 +9,6 @@
 ! *****************************COPYRIGHT*******************************
 MODULE ei1_mod
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE umPrintMgr, ONLY: umMessage, umPrint
@@ -37,7 +36,6 @@ CHARACTER(LEN=*), PARAMETER, PRIVATE :: ModuleName='EI1_MOD'
 
 CONTAINS
 REAL FUNCTION ei1(x)
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

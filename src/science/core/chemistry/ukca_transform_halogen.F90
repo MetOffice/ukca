@@ -121,7 +121,6 @@ CONTAINS
 SUBROUTINE ukca_transform_halogen(rows, row_length, model_levels, tr_ukca,     &
                                   forward, tracers)
 
-USE parkind1,       ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 
@@ -279,7 +278,6 @@ SUBROUTINE transform(row_length, rows, model_levels, tr_ukca,                  &
 !
 ! ************************************************************
 
-USE parkind1,       ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 
@@ -531,7 +529,6 @@ USE asad_mod,       ONLY: advt, jpctr
 
 USE umPrintMgr, ONLY: umMessage, umPrint, PrintStatus, PrStatus_Oper
 
-USE parkind1,       ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

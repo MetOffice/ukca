@@ -61,7 +61,6 @@ USE asad_mod,        ONLY: cdt, ctype, dpd, dpw, f, frpx,                      &
                            nspi, nstst, ntabfp, ntrkx, nuni,                   &
                            p, rk, speci, spj, spt, y, ydot,                    &
                            jpspec, jpcspf, jptk, jppj
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE ereport_mod, ONLY: ereport

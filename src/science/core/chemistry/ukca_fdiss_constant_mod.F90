@@ -43,7 +43,6 @@ USE asad_mod,            ONLY: ct_ddhr, ct_dhr, ct_kd298, ct_k298, jpeq
 USE ukca_chem_offline,   ONLY: nwet_constant
 USE ukca_constants,      ONLY: m_air
 USE ukca_config_constants_mod, ONLY: rmol
-USE parkind1,            ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

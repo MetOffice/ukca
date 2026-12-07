@@ -122,7 +122,6 @@ USE ukca_setup_indices, ONLY: nmasmergbcintr23, nmasmergbcintr34,              &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,  ONLY: jprb, jpim
 USE ukca_um_legacy_mod, ONLY: umErf
 
 USE ukca_types_mod, ONLY: integer_32

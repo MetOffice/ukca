@@ -133,7 +133,6 @@ USE ukca_config_specification_mod,  ONLY: glomap_config, glomap_variables,     &
 USE ereport_mod,                    ONLY: ereport
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,                       ONLY: jprb, jpim
 USE umPrintMgr,                     ONLY: umPrint
 
 USE errormessagelength_mod,         ONLY: errormessagelength

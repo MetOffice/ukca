@@ -9,7 +9,6 @@
 ! *****************************COPYRIGHT*******************************
 MODULE acso3_mod
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
@@ -49,7 +48,6 @@ CHARACTER(LEN=*), PARAMETER, PRIVATE :: ModuleName='ACSO3_MOD'
 
 CONTAINS
 SUBROUTINE acso3(t,jpwav,ao3)
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

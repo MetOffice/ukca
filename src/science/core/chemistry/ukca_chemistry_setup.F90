@@ -66,7 +66,6 @@ USE ukca_um_legacy_mod,            ONLY: deposition_from_ukca_chemistry
 
 USE ereport_mod,                   ONLY: ereport
 USE errormessagelength_mod,        ONLY: errormessagelength
-USE parkind1,                      ONLY: jprb, jpim
 USE umPrintMgr,                    ONLY: umMessage, umPrint
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca

@@ -71,7 +71,6 @@ SUBROUTINE ukca_radaer_3d_diags(                                               &
       ! 3D aerosol scattering and scattering*asymmetry
       ukca_aerosol_sca, ukca_aerosol_gsca)
 
-USE parkind1, ONLY: jpim, jprb
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE conversions_mod, ONLY: pi

@@ -68,7 +68,6 @@ USE ukca_um_legacy_mod, ONLY: copydiag_3d, len_stlist, stindex, stlist,        &
 USE ereport_mod,  ONLY: ereport
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,     ONLY: jprb, jpim
 
 IMPLICIT NONE
 

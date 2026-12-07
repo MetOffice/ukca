@@ -17,8 +17,6 @@ MODULE ukca_radaer_populate_lut_mod
 USE errormessagelength_mod,  ONLY:                                             &
     errormessagelength
 
-USE parkind1,                ONLY:                                             &
-    jpim, jprb
 
 USE ukca_radaer_lut,         ONLY:                                             &
     ukca_lut

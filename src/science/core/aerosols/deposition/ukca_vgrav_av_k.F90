@@ -80,7 +80,6 @@ SUBROUTINE ukca_vgrav_av_k(nbox,k,dp,sigma,dvisc,mfpa,rhop,                    &
 !
 !--------------------------------------------------------------------
 USE ukca_um_legacy_mod,  ONLY: gg => g
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

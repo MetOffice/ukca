@@ -59,7 +59,6 @@ SUBROUTINE asad_fyfixr(n_points)
 
 USE asad_mod,       ONLY: y, f, ratio, linfam, nlmajmin, jpif,                 &
                           moffam, madvtr, majors, ctype
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

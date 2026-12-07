@@ -71,7 +71,6 @@ SUBROUTINE ukca_set_config_defs()
 
 USE ukca_config_specification_mod, ONLY: ukca_config, glomap_config
 USE asad_mod,                ONLY: jpro2
-USE parkind1,                ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE ereport_mod,             ONLY: ereport

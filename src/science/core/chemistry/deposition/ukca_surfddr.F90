@@ -51,9 +51,6 @@ USE ukca_ddepo3_ocean_mod,   ONLY:                                             &
 USE ukca_environment_fields_mod, ONLY:                                         &
     surf_wetness
 
-USE parkind1,                ONLY:                                             &
-    jprb,                                                                      &
-    jpim
 
 USE ukca_config_constants_mod, ONLY:                                           &
     rmol

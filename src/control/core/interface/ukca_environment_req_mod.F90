@@ -53,7 +53,6 @@ MODULE ukca_environment_req_mod
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,            ONLY: jprb, jpim
 
 USE ukca_fieldname_mod,  ONLY: maxlen_fieldname,                               &
   fldname_sin_declination,                                                     &

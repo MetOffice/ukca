@@ -94,7 +94,6 @@ USE ukca_um_legacy_mod, ONLY: rgas => r
 USE ukca_types_mod,   ONLY: log_small
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,         ONLY: jprb, jpim
 
 IMPLICIT NONE
 

@@ -77,7 +77,6 @@ SUBROUTINE asad_diffun( kl )
 USE asad_mod,               ONLY: fdot, ydot, prod, slos,                      &
                                   linfam, nodd, moffam, madvtr,                &
                                   nf, nlf, jpcspf
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE asad_prls_mod, ONLY: asad_prls

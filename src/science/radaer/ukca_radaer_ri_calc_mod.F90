@@ -24,7 +24,6 @@
 !
 MODULE ukca_radaer_ri_calc_mod
 
-USE parkind1, ONLY: jpim, jprb
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 
@@ -297,7 +296,6 @@ END SUBROUTINE ukca_radaer_ri_calc
 COMPLEX FUNCTION refract_mix_mg(re_m, im_m, re_bc, im_bc,                      &
                         ukca_modal_volume, ukca_modal_bc_vol)
 
-USE parkind1, ONLY: jpim, jprb
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

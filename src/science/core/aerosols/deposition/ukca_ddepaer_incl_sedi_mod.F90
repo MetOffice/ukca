@@ -216,9 +216,6 @@ SUBROUTINE ukca_ddepaer_incl_sedi(nbox,nbudaer,nd,md,mdt,rhopar,znot,          &
 !
 !----------------------------------------------------------------------
 
-USE parkind1,                ONLY:                                             &
-    jpim,                                                                      &
-    jprb
 
 USE ukca_dcoff_par_av_k_mod, ONLY:                                             &
     ukca_dcoff_par_av_k

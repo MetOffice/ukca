@@ -46,7 +46,6 @@ USE ukca_time_mod,          ONLY: i_day_number, i_year, days_in_year
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,               ONLY: jprb, jpim
 
 IMPLICIT NONE
 

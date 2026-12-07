@@ -9,7 +9,6 @@
 ! *****************************COPYRIGHT*******************************
 MODULE inijtab_mod
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE umPrintMgr, ONLY:                                                          &
@@ -143,7 +142,6 @@ USE acsso3_mod, ONLY: acsso3
 USE acsno_mod, ONLY: acsno
 USE acssr_mod, ONLY: acssr
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

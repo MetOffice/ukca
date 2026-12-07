@@ -43,9 +43,6 @@ SUBROUTINE glomap_clim_calc_rh_frac_clear( n_points,                           &
 USE lsp_subgrid_mod,                 ONLY:                                     &
     lsp_qclear
 
-USE parkind1,                        ONLY:                                     &
-    jprb,                                                                      &
-    jpim
 
 USE qsat_mod,                        ONLY:                                     &
     qsat,                                                                      &

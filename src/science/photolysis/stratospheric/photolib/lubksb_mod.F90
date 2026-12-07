@@ -9,7 +9,6 @@
 ! *****************************COPYRIGHT*******************************
 MODULE lubksb_mod
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
@@ -35,7 +34,6 @@ CHARACTER(LEN=*), PARAMETER, PRIVATE :: ModuleName='LUBKSB_MOD'
 
 CONTAINS
 SUBROUTINE lubksb(a,n,np,indx,b)
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

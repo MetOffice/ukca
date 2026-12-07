@@ -30,7 +30,6 @@ MODULE ukca_tropopause
 
 USE umPrintMgr, ONLY: umMessage, umPrint, PrintStatus, PrStatus_Diag, newline
 USE ereport_mod, ONLY: ereport
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE errormessagelength_mod, ONLY: errormessagelength

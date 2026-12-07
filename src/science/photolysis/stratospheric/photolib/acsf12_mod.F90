@@ -9,7 +9,6 @@
 ! *****************************COPYRIGHT*******************************
 MODULE acsf12_mod
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
@@ -35,7 +34,6 @@ CHARACTER(LEN=*), PARAMETER, PRIVATE :: ModuleName='ACSF12_MOD'
 CONTAINS
 SUBROUTINE acsf12(t,wavenm,af12)
 USE ukca_parpho_mod, ONLY: jpwav
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

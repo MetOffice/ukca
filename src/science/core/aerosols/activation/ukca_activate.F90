@@ -108,9 +108,6 @@ USE errormessagelength_mod,    ONLY:                                           &
 USE ukca_missing_data_mod,     ONLY:                                           &
     imdi
 
-USE parkind1,                  ONLY:                                           &
-    jprb,                                                                      &
-    jpim
 
 USE ukca_abdulrazzak_ghan_mod, ONLY:                                           &
     ukca_abdulrazzak_ghan
@@ -813,9 +810,6 @@ USE ereport_mod,               ONLY:                                           &
 USE errormessagelength_mod,    ONLY:                                           &
     errormessagelength
 
-USE parkind1,                  ONLY:                                           &
-    jprb,                                                                      &
-    jpim
 
 USE ukca_mode_setup,           ONLY:                                           &
     nmodes
@@ -976,9 +970,6 @@ USE ereport_mod,            ONLY:                                              &
 USE errormessagelength_mod, ONLY:                                              &
     errormessagelength
 
-USE parkind1,               ONLY:                                              &
-    jprb,                                                                      &
-    jpim
 
 USE ukca_mode_setup,        ONLY:                                              &
     nmodes,                                                                    &
@@ -1159,9 +1150,6 @@ USE ereport_mod,            ONLY:                                              &
 USE errormessagelength_mod, ONLY:                                              &
     errormessagelength
 
-USE parkind1,               ONLY:                                              &
-    jprb,                                                                      &
-    jpim
 
 USE ukca_drydiam_field_mod, ONLY:                                              &
     drydiam
@@ -1261,9 +1249,6 @@ SUBROUTINE ukca_activate_calc_updraft_velocity ( row_length,                   &
 
 USE ukca_config_specification_mod, ONLY: glomap_config, ukca_config
 
-USE parkind1,             ONLY:                                                &
-    jprb,                                                                      &
-    jpim
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
@@ -1335,9 +1320,6 @@ SUBROUTINE gc_activate_calc_updraft_velocity ( row_length,                     &
                                                bl_tke,                         &
                                                sigw )
 
-USE parkind1,             ONLY:                                                &
-    jprb,                                                                      &
-    jpim
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca

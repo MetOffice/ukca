@@ -82,7 +82,6 @@ SUBROUTINE ukca_water_content_v(nv,mask,cl,rh,ions,wc)
 !
 !----------------------------------------------------------------------
 USE ukca_mode_setup,   ONLY: ncation, nanion
-USE parkind1,          ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE ukca_types_mod,    ONLY: log_small

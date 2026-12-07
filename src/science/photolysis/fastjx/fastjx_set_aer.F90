@@ -70,7 +70,6 @@ SUBROUTINE fastjx_set_aer(error_code_ptr, error_message, error_routine)
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1, ONLY: jprb, jpim
 
 USE ukca_error_mod, ONLY: maxlen_message, maxlen_procname,                     &
                           error_report, errcode_value_invalid

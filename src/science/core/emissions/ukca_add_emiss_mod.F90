@@ -98,7 +98,6 @@ USE ukca_emiss_factors,      ONLY: hourly_emiss_factors, daily_emiss_factors
 USE ukca_emiss_mode_mod,     ONLY: aero_ems_species
 
 USE ukca_day_of_week_mod,    ONLY: day_of_week    ! Calculate day of week
-USE parkind1,                ONLY: jprb, jpim     ! DrHook
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE ereport_mod,             ONLY: ereport

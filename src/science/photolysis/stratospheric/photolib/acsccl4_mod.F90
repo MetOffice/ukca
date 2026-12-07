@@ -9,7 +9,6 @@
 ! *****************************COPYRIGHT*******************************
 MODULE acsccl4_mod
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
@@ -49,7 +48,6 @@ CONTAINS
 
 SUBROUTINE acsccl4(t,jpwav,wavenm,accl4)
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

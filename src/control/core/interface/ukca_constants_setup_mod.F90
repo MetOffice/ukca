@@ -75,7 +75,6 @@ USE ukca_config_specification_mod, ONLY: ukca_config
 USE ukca_error_mod, ONLY: error_report, maxlen_message, maxlen_procname,       &
                           errcode_unexpected_api_call
 
-USE parkind1, ONLY: jpim, jprb      ! DrHook
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

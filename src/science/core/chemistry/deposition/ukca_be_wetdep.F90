@@ -35,7 +35,6 @@ CONTAINS
 SUBROUTINE ukca_be_wetdep(n_pnts, wetrt, owetrt)
 
 USE asad_mod,      ONLY: ndepw, nldepw, jpspec, jpdw
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

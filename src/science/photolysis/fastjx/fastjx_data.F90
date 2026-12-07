@@ -63,7 +63,6 @@ MODULE fastjx_data
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,            ONLY: jprb, jpim
 
 USE ukca_parpho_mod,       ONLY: jpwav
 USE ukca_missing_data_mod, ONLY: imdi
@@ -310,7 +309,6 @@ USE photol_config_specification_mod, ONLY: photol_config
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,    ONLY: jprb, jpim
 
 IMPLICIT  NONE
 

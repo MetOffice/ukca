@@ -33,9 +33,6 @@ SUBROUTINE ukca_cdnc_jones ( nbox,                                             &
                              ccn_1,                                            &
                              cdnc )
 
-USE parkind1,         ONLY:                                                    &
-    jpim,                                                                      &
-    jprb
 
 USE ukca_mode_setup,  ONLY:                                                    &
     glomap_variables_type,                                                     &

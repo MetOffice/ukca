@@ -36,7 +36,6 @@ SUBROUTINE ukca_fracdiss(row_length, rows, model_levels, temp, p_theta_levels, &
 USE asad_mod,             ONLY: ddhr, dhr, kd298, k298, jpeq, jpdw
 USE ukca_config_constants_mod, ONLY: rmol, avogadro
 USE ukca_constants,       ONLY: m_air
-USE parkind1,             ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

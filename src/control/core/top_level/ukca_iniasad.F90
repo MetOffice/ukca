@@ -43,7 +43,6 @@ USE asad_mod,             ONLY: ldepd, ldepw, ih_o3, ih_h2o2,                  &
                                 ih_hno3, ih_so2, asad_mod_init,                &
                                 jpctr, jpspec, jpro2, jpcspf, jpbk,            &
                                 jptk, jppj, jphk, jpnr, jpdd, jpdw
-USE parkind1,             ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE ereport_mod,          ONLY: ereport
@@ -154,7 +153,6 @@ END SUBROUTINE ukca_iniasad
 SUBROUTINE ukca_iniasad_spatial_vars(npoints)
 
 USE asad_mod,             ONLY: asad_mod_init_spatial_vars
-USE parkind1,             ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 
@@ -181,7 +179,6 @@ END SUBROUTINE ukca_iniasad_spatial_vars
 SUBROUTINE ukca_delasad_spatial_vars()
 
 USE asad_mod,             ONLY: asad_mod_dealloc_spatial_vars
-USE parkind1,             ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

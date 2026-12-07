@@ -64,7 +64,6 @@ SUBROUTINE ukca_light(delta_lambda,delta_phi,ppress,niv,                       &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1,        ONLY: jprb, jpim
 USE ukca_config_constants_mod, ONLY: avogadro
 USE ukca_constants,  ONLY: recip_pi_over_180, m_n
 USE ukca_config_specification_mod, ONLY: ukca_config, i_light_param_ext,       &

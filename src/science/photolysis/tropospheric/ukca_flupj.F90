@@ -31,7 +31,6 @@ FUNCTION ukca_flupj(x,xs,ys,ln)
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
-USE parkind1, ONLY: jprb, jpim
 
 USE ukca_error_mod,  ONLY: maxlen_message, i_error_method_abort, error_report
 

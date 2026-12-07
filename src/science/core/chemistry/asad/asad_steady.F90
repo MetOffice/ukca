@@ -77,7 +77,6 @@ USE asad_mod,               ONLY:  deriv, y, rk, peps,                         &
                                    nspho2, nspno, nspn, nss_o3p,               &
                                    nss_o1d, nss_n, nss_h,                      &
                                    o3p_in_ss, n_in_ss, h_in_ss
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

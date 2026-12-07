@@ -9,7 +9,6 @@
 ! *****************************COPYRIGHT*******************************
 MODULE acssrw_mod
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
@@ -40,7 +39,6 @@ CHARACTER(LEN=*), PARAMETER, PRIVATE :: ModuleName='ACSSRW_MOD'
 
 CONTAINS
 SUBROUTINE acssrw(tc,jw,jpwav,ao2sr)
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

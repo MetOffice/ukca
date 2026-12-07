@@ -88,7 +88,6 @@ USE ukca_setup_indices,    ONLY: ukca_indices_sv1,                             &
 USE umPrintMgr,            ONLY: umPrint, umMessage,                           &
                                  PrintStatus, PrStatus_Oper
 USE ereport_mod,           ONLY: ereport
-USE parkind1,              ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE errormessagelength_mod, ONLY: errormessagelength
@@ -373,7 +372,6 @@ USE umPrintMgr,            ONLY: PrStatus_Normal,PrintStatus,newline,          &
                                  umPrint
 USE errormessagelength_mod, ONLY: errormessagelength
 USE ereport_mod,           ONLY: ereport
-USE parkind1,              ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 

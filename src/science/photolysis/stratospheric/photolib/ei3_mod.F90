@@ -9,7 +9,6 @@
 ! *****************************COPYRIGHT*******************************
 MODULE ei3_mod
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
@@ -37,7 +36,6 @@ CHARACTER(LEN=*), PARAMETER, PRIVATE :: ModuleName='EI3_MOD'
 CONTAINS
 REAL FUNCTION ei3(x)
 USE ei2_mod, ONLY: ei2
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE

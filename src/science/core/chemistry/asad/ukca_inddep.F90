@@ -39,7 +39,6 @@ SUBROUTINE ukca_inddep
 
 USE asad_mod,           ONLY: depvel, jddepc, jddept, jpdd
 USE ukca_chem_defs_mod, ONLY: depvel_defs
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_ukca
 USE ereport_mod, ONLY: ereport
