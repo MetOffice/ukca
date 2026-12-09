@@ -207,5 +207,7 @@ dydx(11) = ux / unow                                            !dx/ds
 dydx(12) = uy / unow                                            !dy/ds
 dydx(13) = uz / unow                                            !dz/ds
 
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
+
 END SUBROUTINE plumeria_derivs
 END MODULE plumeria_derivs_mod

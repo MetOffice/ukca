@@ -187,6 +187,8 @@ ELSE IF (h_mix > H_ColdWater) THEN
   END DO check_hmixnow2
 END IF
 
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
+
 END SUBROUTINE plumeria_FindT_init
 
 !=======================================================================!
@@ -635,6 +637,8 @@ ELSE
     END IF
   END DO check_hmixnow6
 END IF
+
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_2)
 
 END SUBROUTINE plumeria_FindT
 END MODULE plumeria_FindT_mod

@@ -438,5 +438,7 @@ CALL umPrint(umMessage,src=RoutineName)
 WRITE(umMessage,'(A)') 'Successful completion of Plumeria.'
 CALL umPrint(umMessage,src=RoutineName)
 
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
+
 END SUBROUTINE plumeria_main
 END MODULE plumeria_main_mod

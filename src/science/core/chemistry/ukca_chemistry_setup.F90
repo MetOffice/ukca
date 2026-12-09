@@ -281,7 +281,10 @@ IF (ndepw /= 0 .AND. .NOT. ukca_config%l_ukca_wetdep_off) THEN
                    latitude, secs_per_step, zwetrt, H_plus)
 END IF
 
-IF (ukca_config%l_ukca_offline_be) RETURN
+IF (ukca_config%l_ukca_offline_be) THEN
+  IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
+  RETURN
+END IF
 
 IF (ukca_config%l_ukca_strat .OR. ukca_config%l_ukca_stratcfc .OR.             &
     ukca_config%l_ukca_strattrop .OR. ukca_config%l_ukca_cristrat) THEN

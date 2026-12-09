@@ -125,6 +125,7 @@ hnext = MIN(0.9 * h / (max_error ** 0.2), 5.0 * h)
 h_out = h
 x_out = x + h
 y = ytemp
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 RETURN
 
 END SUBROUTINE plumeria_cashkarpqs
@@ -228,6 +229,7 @@ ystar_out = y_in + h * (cstar_1 * dydx + cstar_3 * dydx3 +                     &
 !Difference between fourth-order and fifth-order solutions
 yerr = yout - ystar_out
 
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_2)
 RETURN
 
 END SUBROUTINE plumeria_cashkarp

@@ -106,7 +106,10 @@ CHARACTER(LEN=*), PARAMETER :: RoutineName='UKCA_CHEMISTRY_CLEANUP'
 
 IF (lprof_ukca) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
 
-IF (ukca_config%l_ukca_offline_be) RETURN
+IF (ukca_config%l_ukca_offline_be) THEN
+  IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
+  RETURN
+END IF
 
 ! Rescale bromine and chlorine tracers to guarantee conservation of total
 ! chlorine, bromine, and hydrogen over timestep. Only makes sense if at least
