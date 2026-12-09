@@ -226,11 +226,15 @@ REAL, INTENT(IN OUT) :: aer_sw_asymmetry( npd_profile, npd_layer,              &
                                           n_radaer_mode, n_sw_band )
 
 ! Aerosol Optical Depth diagnostics
+! These are stored by mode index minus one (the nucleation mode is not
+! included), so there is a slot for every mode up to the coarse insoluble mode
+! whether or not that mode is used in the chosen mode setup (e.g. SolInsol
+! has no Aitken insoluble mode but does have a coarse insoluble mode).
 REAL, INTENT(IN OUT) :: aod_ukca_all_modes( npd_profile, npd_ukca_aod_wavel,   &
-                                            n_ukca_mode )
+                                            mode_cor_insol-1 )
 
 REAL, INTENT(IN OUT) :: aaod_ukca_all_modes(npd_profile, npd_ukca_aod_wavel,   &
-                                            n_ukca_mode )
+                                            mode_cor_insol-1 )
 
 ! Local variables
 
