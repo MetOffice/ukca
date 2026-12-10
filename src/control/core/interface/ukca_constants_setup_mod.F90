@@ -75,8 +75,8 @@ USE ukca_config_specification_mod, ONLY: ukca_config
 USE ukca_error_mod, ONLY: error_report, maxlen_message, maxlen_procname,       &
                           errcode_unexpected_api_call
 
-USE parkind1, ONLY: jpim, jprb      ! DrHook
-USE yomhook,  ONLY: lhook, dr_hook  ! DrHook
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 
 IMPLICIT NONE
 
@@ -103,15 +103,13 @@ CHARACTER(LEN=maxlen_procname), OPTIONAL, INTENT(OUT) :: error_routine
 
 INTEGER, POINTER :: error_code_ptr
 
-INTEGER (KIND=jpim), PARAMETER :: zhook_in  = 0  ! DrHook tracing entry
-INTEGER (KIND=jpim), PARAMETER :: zhook_out = 1  ! DrHook tracing exit
-REAL    (KIND=jprb)            :: zhook_handle   ! DrHook tracing
+INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='UKCA_CONSTANTS_SETUP'
 
 ! End of header
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName, zhook_in, zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
 
 ! Use parent-supplied argument for return code
 error_code_ptr => error_code
@@ -126,7 +124,7 @@ IF (l_ukca_constants_available) THEN
   CALL error_report(ukca_config%i_error_method, error_code_ptr,                &
          'UKCA configurable constants have already been set', RoutineName,     &
          msg_out=error_message, locn_out=error_routine)
-  IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+  IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
   RETURN
 END IF
 
@@ -154,7 +152,7 @@ IF (PRESENT(const_rho_so4))                                                    &
 
 l_ukca_constants_available = .TRUE.
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName, zhook_out, zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 RETURN
 
 END SUBROUTINE ukca_constants_setup

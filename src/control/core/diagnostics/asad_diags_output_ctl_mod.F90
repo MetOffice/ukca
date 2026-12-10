@@ -57,8 +57,8 @@ USE ukca_diagnostics_type_mod, ONLY: diagnostics_type
 USE ukca_diagnostics_output_mod, ONLY: update_diagnostics_2d_real,             &
                                        update_diagnostics_3d_real
 USE ukca_error_mod, ONLY: maxlen_message, maxlen_procname
-USE parkind1, ONLY: jprb, jpim
-USE yomhook, ONLY: lhook, dr_hook
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 
 IMPLICIT NONE
 
@@ -94,15 +94,13 @@ INTEGER       :: section                          ! stash section
 INTEGER       :: im_index                         ! atmos model index
 INTEGER       :: i,j,k,l                          ! Counters
 
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
-REAL(KIND=jprb)               :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='ASAD_DIAGS_OUTPUT_CTL'
 
 ! End of header
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
 
 im_index = 1
 
@@ -144,8 +142,8 @@ DO l=1,n_asad_diags
                                       error_message=error_message,             &
                                       error_routine=error_routine)
       IF (error_code_ptr > 0) THEN
-        IF (lhook)                                                             &
-          CALL dr_hook(ModuleName//':'//RoutineName, zhook_out, zhook_handle)
+        IF (lprof_ukca)                                                        &
+          CALL vernier_stop(vnr_handle_1)
         RETURN
       END IF
     END IF
@@ -184,8 +182,8 @@ DO l=1,n_asad_diags
                                       error_message=error_message,             &
                                       error_routine=error_routine)
       IF (error_code_ptr > 0) THEN
-        IF (lhook)                                                             &
-          CALL dr_hook(ModuleName//':'//RoutineName, zhook_out, zhook_handle)
+        IF (lprof_ukca)                                                        &
+          CALL vernier_stop(vnr_handle_1)
         RETURN
       END IF
     END IF
@@ -200,7 +198,7 @@ DO i=1,n_chemdiags
        DEALLOCATE(asad_chemdiags(i)%throughput)
 END DO
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 RETURN
 END SUBROUTINE asad_diags_output_ctl
 

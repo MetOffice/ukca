@@ -55,8 +55,8 @@ CONTAINS
 SUBROUTINE asad_posthet
 
 
-USE yomhook, ONLY: lhook, dr_hook
-USE parkind1, ONLY: jprb, jpim
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 USE ereport_mod, ONLY: ereport
 USE errormessagelength_mod, ONLY: errormessagelength
 
@@ -66,18 +66,16 @@ INTEGER                       ::  icode
 CHARACTER (LEN=errormessagelength)            ::  cmessage
 CHARACTER (LEN=* ), PARAMETER ::  RoutineName='ASAD_POSTHET'
 
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
-REAL(KIND=jprb)               :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_1
 
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
 cmessage = 'Routine should not be callable'
 icode = 1
 
 CALL ereport(RoutineName,icode,cmessage)
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 RETURN
 END SUBROUTINE asad_posthet
 END MODULE asad_posthet_mod

@@ -44,8 +44,8 @@ USE asad_mod,               ONLY: advt, jpctr, peps
 USE ukca_constants,         ONLY: pi, c_no, c_co, c_h2o, c_h2, c_h, c_oh, c_o3
 USE ukca_time_mod,          ONLY: i_day_number, i_year, days_in_year
 
-USE yomhook,                ONLY: lhook, dr_hook
-USE parkind1,               ONLY: jprb, jpim
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 
 IMPLICIT NONE
 
@@ -262,11 +262,9 @@ REAL, PARAMETER :: o3coeffs(5,n_ace) = RESHAPE([                               &
     [5,n_ace])
 
 CHARACTER (LEN=*), PARAMETER  :: RoutineName = 'UKCA_TOP_BOUNDARY'
-REAL(KIND=jprb)               :: zhook_handle
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
+INTEGER(KIND=vik) :: vnr_handle_1
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
 
 ! make sure we initialize the array either if the years no longer match
 ! i.e. the job has crossed into a new year, of at the start of each leg
@@ -381,7 +379,7 @@ IF (ukca_config%i_ukca_topboundary == i_top_BC_H2O) THEN
   DEALLOCATE(toth)
 END IF
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 
 END SUBROUTINE ukca_top_boundary
 

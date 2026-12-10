@@ -159,8 +159,8 @@ USE ukca_mode_setup,      ONLY: nmodes, nanion, ncation,                       &
                                 cp_su, cp_oc, cp_cl, cp_so,                    &
                                 cp_nh4, cp_no3, cp_nn
 
-USE yomhook,              ONLY: lhook, dr_hook
-USE parkind1,             ONLY: jprb, jpim
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 USE ereport_mod,          ONLY: ereport
 USE umPrintMgr,           ONLY: umPrint, umMessage, newline
 
@@ -258,14 +258,12 @@ REAL, PARAMETER :: mm_pom=0.0168
 REAL, PARAMETER :: putls=1.5e4 ! set max pressure for UTLS region to 150hPa
 !
 
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
-REAL(KIND=jprb)               :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='UKCA_VOLUME_MODE'
 
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
 
 ! Caution - pointers to TYPE glomap_variables_local%
 !           have been included here to make the code easier to read
@@ -897,7 +895,7 @@ IF (glomap_config%l_fix_neg_pvol_wat .OR. l_glomap_clim_radaer) THEN
   END DO
 END IF
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 RETURN
 END SUBROUTINE ukca_volume_mode
 END MODULE ukca_volume_mode_mod

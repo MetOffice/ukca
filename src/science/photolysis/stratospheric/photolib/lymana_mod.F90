@@ -9,8 +9,8 @@
 ! *****************************COPYRIGHT*******************************
 MODULE lymana_mod
 
-USE parkind1, ONLY: jprb, jpim
-USE yomhook, ONLY: lhook, dr_hook
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
 
 
@@ -40,8 +40,8 @@ SUBROUTINE lymana(tspo2,tabj2,tabjh2o,tabjch4,quanta,jo)
 USE ukca_parpho_mod, ONLY: jplev, jpchi, jpchin,                               &
                            jpwav, jptem, jpo3p
 
-USE parkind1, ONLY: jprb, jpim
-USE yomhook, ONLY: lhook, dr_hook
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
 
 ! Subroutine interface
@@ -62,14 +62,12 @@ INTEGER :: jc
 INTEGER :: jl
 INTEGER :: jt
 
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
-REAL(KIND=jprb)               :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='LYMANA'
 
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
 
 !     Only for zenith angles less than 90 degrees
 DO jt=1,jptem
@@ -90,7 +88,7 @@ DO jt=1,jptem
     END DO
   END DO
 END DO
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 RETURN
 
 END SUBROUTINE lymana

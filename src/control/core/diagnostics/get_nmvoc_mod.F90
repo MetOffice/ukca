@@ -54,8 +54,8 @@ USE ukca_cspecies,          ONLY: n_hcho, n_c2h6, n_mecho, n_c3h8,             &
                                   n_mek, n_toluene, n_gly, n_oxylene
 USE ereport_mod,            ONLY: ereport
 USE errormessagelength_mod, ONLY: errormessagelength
-USE parkind1,               ONLY: jpim,  jprb     ! DrHook
-USE yomhook,                ONLY: lhook, dr_hook  ! DrHook
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 
 IMPLICIT NONE
 
@@ -83,15 +83,13 @@ REAL,    INTENT(OUT) :: nmvoc_3d (row_length, rows, model_levels)
 INTEGER                            :: ierr      ! Arguments for
 CHARACTER (LEN=errormessagelength) :: cmessage  ! ereport
 
-INTEGER (KIND=jpim), PARAMETER :: zhook_in  = 0  ! DrHook tracing entry
-INTEGER (KIND=jpim), PARAMETER :: zhook_out = 1  ! DrHook tracing exit
-REAL    (KIND=jprb)            :: zhook_handle   ! DrHook tracing
+INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='GET_NMVOC'
 
 ! End of header
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName, zhook_in, zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
 
 ierr = 0
 nmvoc_3d (:,:,:) = 0.0
@@ -132,7 +130,7 @@ ELSE
   CALL ereport ('GET_NMVOC', ierr, cmessage)
 END IF
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName, zhook_out, zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 
 RETURN
 

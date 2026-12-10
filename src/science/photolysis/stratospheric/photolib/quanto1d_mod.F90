@@ -9,8 +9,8 @@
 ! *****************************COPYRIGHT*******************************
 MODULE quanto1d_mod
 
-USE parkind1, ONLY: jprb, jpim
-USE yomhook, ONLY: lhook, dr_hook
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
 
 
@@ -35,8 +35,8 @@ CHARACTER(LEN=*), PARAMETER, PRIVATE :: ModuleName='QUANTO1D_MOD'
 
 CONTAINS
 SUBROUTINE quanto1d(t,jpwav,wavenm,qeo1d)
-USE parkind1, ONLY: jprb, jpim
-USE yomhook, ONLY: lhook, dr_hook
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
 
 ! Subroutine interface
@@ -58,16 +58,14 @@ REAL :: tau
 REAL :: tau2
 REAL :: tau3
 
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
-REAL(KIND=jprb)               :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='QUANTO1D'
 
 
 
 !     Set values of PHI at values not covered by the parameterisation.
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
 qeo1d(1:91) = 0.9
 
 qeo1d(98:jpwav) = 0.0
@@ -96,7 +94,7 @@ DO jw = 92 , 97
   qeo1d(jw) = MAX(qeo1d(jw),0.0)
 
 END DO
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 RETURN
 
 END SUBROUTINE quanto1d

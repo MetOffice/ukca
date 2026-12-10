@@ -44,8 +44,8 @@ SUBROUTINE ukca_wdeprt(p_fieldda,model_levels,drain,crain,t,lat,tstep,wetrt,   &
 USE asad_mod, ONLY: ddhr, dhr, kd298, k298, jpdw
 USE ukca_um_legacy_mod, ONLY: exp_v, log_v
 USE ukca_config_constants_mod, ONLY: rmol
-USE parkind1, ONLY: jprb, jpim
-USE yomhook, ONLY: lhook, dr_hook
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 
 IMPLICIT NONE
 
@@ -94,9 +94,7 @@ REAL :: faq(p_fieldda,model_levels,jpdw)    ! Fraction of species in aq phase
 REAL :: ddrain(p_fieldda,model_levels)      ! Accumulated dynamic rain
 REAL :: ccrain(p_fieldda,model_levels)      ! Accumulated convective rain
 
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
-REAL(KIND=jprb)               :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='UKCA_WDEPRT'
 
@@ -107,7 +105,7 @@ REAL :: rcw_out(p_fieldda,model_levels,jpdw)  ! temporary array
 REAL :: tmp4_out(p_fieldda,model_levels,jpdw) ! temporary array
 REAL :: tmp5_out(p_fieldda,model_levels,jpdw) ! temporary array
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
 
 first_point = 1
 last_point = p_fieldda
@@ -229,7 +227,7 @@ DO ns = 1,jpdw
   END DO
 END DO
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 RETURN
 END SUBROUTINE ukca_wdeprt
 END MODULE ukca_wdeprt_mod

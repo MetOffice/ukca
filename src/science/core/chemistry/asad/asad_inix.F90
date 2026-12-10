@@ -54,8 +54,8 @@ USE asad_mod,        ONLY: ctype, jpif, jpfm, jpfrpx, jpmsp, jpoo,             &
                            nprdx1, nprdx2, nprdx3,                             &
                            nspi, nstst, ntabfp,                                &
                            jpspec, jpnr
-USE parkind1, ONLY: jprb, jpim
-USE yomhook, ONLY: lhook, dr_hook
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 USE ereport_mod, ONLY: ereport
 USE umPrintMgr, ONLY: umPrint, umMessage
 USE errormessagelength_mod, ONLY: errormessagelength
@@ -90,9 +90,7 @@ CHARACTER (LEN=errormessagelength) :: cmessage  ! Error message
 LOGICAL :: gdry
 LOGICAL :: gwet
 
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
-REAL(KIND=jprb)               :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='ASAD_INIX'
 
@@ -100,7 +98,7 @@ CHARACTER(LEN=*), PARAMETER :: RoutineName='ASAD_INIX'
 !       1.  Initialise the types of specie arrays.
 !           ---------- --- ----- -- ------ -------
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
 jpnpx3 = (jpnr/(3*3))+3*3
 nstst = 0
 nf = 0
@@ -308,7 +306,7 @@ DO j = 1, jpspec
   END IF
 END DO
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 RETURN
 END SUBROUTINE asad_inix
 END MODULE asad_inix_mod

@@ -45,9 +45,6 @@ USE ereport_mod,            ONLY:                                              &
 USE errormessagelength_mod, ONLY:                                              &
     errormessagelength
 
-USE parkind1,               ONLY:                                              &
-    jprb,                                                                      &
-    jpim
 
 USE ukca_mode_setup,        ONLY:                                              &
     cp_su,                                                                     &
@@ -75,9 +72,8 @@ USE umPrintMgr,             ONLY:                                              &
 USE um_types,               ONLY:                                              &
     real_umphys
 
-USE yomhook,                ONLY:                                              &
-    lhook,                                                                     &
-    dr_hook
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 
 IMPLICIT NONE
 
@@ -155,11 +151,9 @@ INTEGER                           :: errcode
 CHARACTER(LEN=errormessagelength) :: cmessage
 CHARACTER(LEN=*), PARAMETER       :: RoutineName='GET_GC_AEROSOL_FIELDS_1D'
 
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
-REAL(KIND=jprb)               :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_1
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
 
 DO icp = 1, glomap_variables_climatology%ncp
   DO imode = 1, nmodes
@@ -229,6 +223,6 @@ CASE DEFAULT
   ! Do nothing
 END SELECT
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 END SUBROUTINE get_gc_aerosol_fields_1d
 END MODULE get_gc_aerosol_fields_1d_mod

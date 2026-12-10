@@ -78,8 +78,8 @@ USE ukca_setup_indices,      ONLY: mm_gas, mhno3, mnh3,                        &
                                    nmasprimntaitsol, nmasprimntaccsol,         &
                                    nmasprimntcorsol, nmasprimnhaitsol,         &
                                    nmasprimnhaccsol, nmasprimnhcorsol
-USE parkind1,   ONLY: jpim, jprb      ! DrHook
-USE yomhook,    ONLY: lhook, dr_hook  ! DrHook
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 
 IMPLICIT NONE
 
@@ -176,13 +176,11 @@ REAL, PARAMETER :: zghno330_dd = 1.0e-4
 REAL, PARAMETER :: zghno370_dd = 6.0e-4
 REAL, PARAMETER :: zghno380_dd = 1.05e-3
 
-INTEGER (KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER (KIND=jpim), PARAMETER :: zhook_out = 1
-REAL    (KIND=jprb)            :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='UKCA_FINE_NO3'
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
 
 !---------------------------------------
 ! 0.0 Setup constants
@@ -575,7 +573,7 @@ DO i = 1,nbox
   IF (s0g(i,mnh3) < 0.0) s0g(i,mnh3) = 0.0
 END DO
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 RETURN
 END SUBROUTINE ukca_fine_no3
 END MODULE ukca_fine_no3_mod

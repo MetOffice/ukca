@@ -24,8 +24,8 @@
 !
 MODULE ukca_radaer_ri_calc_mod
 
-USE parkind1, ONLY: jpim, jprb
-USE yomhook,  ONLY: lhook, dr_hook
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 
 
 IMPLICIT NONE
@@ -296,8 +296,8 @@ END SUBROUTINE ukca_radaer_ri_calc
 COMPLEX FUNCTION refract_mix_mg(re_m, im_m, re_bc, im_bc,                      &
                         ukca_modal_volume, ukca_modal_bc_vol)
 
-USE parkind1, ONLY: jpim, jprb
-USE yomhook,  ONLY: lhook, dr_hook
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 
 IMPLICIT NONE
 
@@ -318,13 +318,11 @@ COMPLEX :: eff_dicnst_mix  ! Effective dielectric constant for mixture
 COMPLEX :: a               ! Terms in the Maxwell-Garnett expression
 REAL    :: vol_frac_bc     ! Volume fraction of BC
 
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
-REAL(KIND=jprb)               :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='REFRACT_MIX_MG'
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
 
 eff_dicnst_m  = CMPLX(re_m, im_m)**2.0
 eff_dicnst_bc = CMPLX(re_bc, im_bc)**2.0
@@ -336,7 +334,7 @@ a = vol_frac_bc * (eff_dicnst_bc - eff_dicnst_m)                               &
 eff_dicnst_mix = eff_dicnst_m * (1.0 + (3.0*a)/(1.0-a))
 refract_mix_mg    = SQRT(eff_dicnst_mix)
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 
 RETURN
 END FUNCTION refract_mix_mg
