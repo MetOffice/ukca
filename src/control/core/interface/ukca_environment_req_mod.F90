@@ -1037,7 +1037,7 @@ IF (.NOT. ukca_config%l_ukca_emissions_off) THEN
         IF (PRESENT(error_message)) error_message =                            &
           'Unexpected number of dust emissions required'
         IF (PRESENT(error_routine)) error_routine = RoutineName
-        IF (lprof_ukca)                                                             &
+        IF (lprof_ukca)                                                        &
           CALL vernier_stop(vnr_handle_1)
         RETURN
       END IF
@@ -2320,7 +2320,7 @@ IF (SIZE(environ_ptrs) /= SIZE(environ_field_varnames)) THEN
     WRITE(error_message, '(A)')                                                &
       'Size of environ_ptrs does not match no. of required environment fields'
   IF (PRESENT(error_routine)) error_routine = RoutineName
-  IF (lprof_ukca)                                                                   &
+  IF (lprof_ukca)                                                              &
     CALL vernier_stop(vnr_handle_7)
   RETURN
 END IF
@@ -2461,7 +2461,7 @@ DO i = 1, SIZE(environ_field_varnames)
         'Missing pointer for environmental driver field ',                     &
         environ_field_varnames(i)
     IF (PRESENT(error_routine)) error_routine = RoutineName
-    IF (lprof_ukca)                                                                 &
+    IF (lprof_ukca)                                                            &
       CALL vernier_stop(vnr_handle_7)
     RETURN
   END IF
@@ -2564,7 +2564,7 @@ IF (l_print_photol_rates_table) THEN
           'Missing pointer for environmental driver field ',                   &
           environ_field_varnames(i)
       IF (PRESENT(error_routine)) error_routine = RoutineName
-      IF (lprof_ukca)                                                               &
+      IF (lprof_ukca)                                                          &
         CALL vernier_stop(vnr_handle_7)
       RETURN
     END IF
@@ -2605,7 +2605,7 @@ IF (l_print_logicals_table) THEN
           'Missing pointer for environmental driver field ',                   &
           environ_field_varnames(i)
       IF (PRESENT(error_routine)) error_routine = RoutineName
-      IF (lprof_ukca)                                                               &
+      IF (lprof_ukca)                                                          &
         CALL vernier_stop(vnr_handle_7)
       RETURN
     END IF

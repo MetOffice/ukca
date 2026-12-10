@@ -1678,7 +1678,7 @@ IF (ukca_config%l_ukca_chem .OR. ukca_config%l_ukca_mode) THEN
                         error_message=error_message,                           &
                         error_routine=error_routine)
     IF (error_code_ptr > 0) THEN
-      IF (lprof_ukca)                                                               &
+      IF (lprof_ukca)                                                          &
         CALL vernier_stop(vnr_handle_1)
       RETURN
     END IF
@@ -2990,7 +2990,7 @@ IF (L_asad_use_chem_diags) THEN
                              error_routine=error_routine)
 
   IF (error_code_ptr > 0) THEN
-    IF (lprof_ukca)                                                                 &
+    IF (lprof_ukca)                                                            &
       CALL vernier_stop(vnr_handle_1)
     RETURN
   END IF

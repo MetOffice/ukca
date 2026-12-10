@@ -142,7 +142,7 @@ DO l=1,n_asad_diags
                                       error_message=error_message,             &
                                       error_routine=error_routine)
       IF (error_code_ptr > 0) THEN
-        IF (lprof_ukca)                                                             &
+        IF (lprof_ukca)                                                        &
           CALL vernier_stop(vnr_handle_1)
         RETURN
       END IF
@@ -182,7 +182,7 @@ DO l=1,n_asad_diags
                                       error_message=error_message,             &
                                       error_routine=error_routine)
       IF (error_code_ptr > 0) THEN
-        IF (lprof_ukca)                                                             &
+        IF (lprof_ukca)                                                        &
           CALL vernier_stop(vnr_handle_1)
         RETURN
       END IF

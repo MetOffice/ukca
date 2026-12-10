@@ -7,9 +7,9 @@
 
 MODULE vernier_timing_mod
 
-  IMPLICIT NONE
+IMPLICIT NONE
 
-  LOGICAL, PARAMETER :: lprof_ukca = .FALSE.
+LOGICAL, PARAMETER :: lprof_ukca = .FALSE.
 
 END MODULE vernier_timing_mod
 #endif

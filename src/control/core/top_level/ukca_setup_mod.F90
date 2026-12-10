@@ -1294,7 +1294,7 @@ IF (ukca_config%i_ukca_chem /= i_ukca_chem_off) THEN
         error_message =                                                        &
           'Missing one or more option codes for interpreting i_photol_scheme'
       IF (PRESENT(error_routine)) error_routine = RoutineName
-      IF (lprof_ukca)                                                               &
+      IF (lprof_ukca)                                                          &
         CALL vernier_stop(vnr_handle_1)
       RETURN
     END IF
