@@ -52,8 +52,8 @@ USE ukca_mode_setup,      ONLY: nmodes,                                        &
                                 cp_du, cp_so, cp_no3, cp_nh4, cp_nn
 
 USE ukca_config_specification_mod, ONLY: ukca_config, glomap_variables
-USE yomhook,              ONLY: lhook, dr_hook
-USE parkind1,             ONLY: jprb, jpim
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 USE ereport_mod,          ONLY: ereport
 USE umPrintMgr, ONLY: umMessage, umPrint, PrintStatus, PrStatus_Diag
 USE errormessagelength_mod, ONLY: errormessagelength
@@ -125,13 +125,11 @@ REAL    :: total_sa(nbox)               ! Total aerosol surface area
 
 CHARACTER(LEN=errormessagelength) :: cmessage           ! Error message
 
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
-REAL(KIND=jprb)               :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='UKCA_TROP_HETCHEM'
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
 
 ! Caution - pointers to TYPE glomap_variables%
 !           have been included here to make the code easier to read
@@ -360,7 +358,7 @@ IF (PrintStatus >= PrStatus_Diag) THEN
   CALL umPrint(umMessage,src='ukca_trop_hetchem')
 END IF
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 
 RETURN
 
@@ -403,9 +401,7 @@ REAL                :: lambda(nbox)  !
 
 CHARACTER(LEN=errormessagelength) :: cmessage ! Error message
 
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
-REAL(KIND=jprb)               :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_2
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='CAL_N2O5'
 
@@ -413,7 +409,7 @@ CHARACTER(LEN=*), PARAMETER :: RoutineName='CAL_N2O5'
 ! N2O5 begins here!
 !==============================================================
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_2, ModuleName//':'//RoutineName)
 
 ! Convert RH to % (max = 100%)
 ! Values already limited to <= 1.0 - see rel_humid_frac in UKCA_MAIN1
@@ -566,7 +562,7 @@ CASE DEFAULT
 
 END SELECT
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_2)
 
 RETURN
 END FUNCTION cal_n2o5
@@ -619,9 +615,7 @@ REAL                :: facth(nbox)    ! for calc rh dependence
 
 CHARACTER(LEN=errormessagelength) :: cmessage ! Error message
 
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
-REAL(KIND=jprb)               :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_3
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='CAL_HO2'
 
@@ -629,7 +623,7 @@ CHARACTER(LEN=*), PARAMETER :: RoutineName='CAL_HO2'
 ! HO2 begins here!
 !==============================================================
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_3, ModuleName//':'//RoutineName)
 
 ! Convert rh to % (max = 100%)  !! RH is already <= 1.0
 rh_p(:)  = rh(:) * 100.0
@@ -767,7 +761,7 @@ CASE DEFAULT
 
 END SELECT
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_3)
 RETURN
 END FUNCTION cal_ho2
 
@@ -829,9 +823,7 @@ REAL     :: mw_s                        ! molec_weight of species [kg/mol]
 REAL, PARAMETER :: cf=1.0e-2            ! conversion factor 1/(m/s) to 1/(cm/s)
 REAL, PARAMETER :: dq=4.5e-10           ! Diameter of air molecule [m]
 
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
-REAL(KIND=jprb)               :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_4
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='CAL_LOSS1K'
 
@@ -839,7 +831,7 @@ CHARACTER(LEN=*), PARAMETER :: RoutineName='CAL_LOSS1K'
 ! CAL_LOSS1K begins here!
 !=============================================================
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_4, ModuleName//':'//RoutineName)
 
 ! Convert molecular weight from g/mol to kg/mol
 mw_s = molec_wt_s/1.0e3
@@ -893,7 +885,7 @@ IF (PrintStatus >= PrStatus_Diag) THEN
   CALL umPrint(umMessage,src='ukca_trop_hetchem')
 END IF
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_4)
 
 RETURN
 END FUNCTION cal_loss1k

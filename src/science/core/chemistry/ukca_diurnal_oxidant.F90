@@ -31,8 +31,8 @@
 !
 MODULE ukca_diurnal_oxidant
 
-USE yomhook,           ONLY: lhook, dr_hook
-USE parkind1,          ONLY: jprb, jpim
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 
 IMPLICIT NONE
 PRIVATE
@@ -47,8 +47,6 @@ PUBLIC ukca_set_diurnal_ox_col            ! called from asad_fyinit
 PUBLIC ukca_int_cosz                      ! called from ukca_main1
 PUBLIC dealloc_diurnal_oxidant            ! called from ukca_main1
 
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
 
 CHARACTER(LEN=*), PARAMETER, PRIVATE :: ModuleName='UKCA_DIURNAL_OXIDANT'
 
@@ -84,11 +82,11 @@ REAL            :: daylen_secs(n_points)        ! daylength (s)
 CHARACTER (LEN=errormessagelength) :: cmessage                  ! Error message
 INTEGER            :: errcode                   ! Variable passed to ereport
 
-REAL(KIND=jprb)    :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='UKCA_SET_DIURNAL_OX'
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
 
 SELECT CASE(species(1:4))
 CASE ('OH  ','HO2 ')
@@ -145,7 +143,7 @@ CASE ('HO2 ')
   ho2_offline_diag(:,nlev) = field(:)
 END SELECT
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 RETURN
 END SUBROUTINE ukca_set_diurnal_ox
 
@@ -184,11 +182,11 @@ INTEGER            :: errcode                   ! Variable passed to ereport
 
 INTEGER :: location ! mapping to theta_field
 
-REAL(KIND=jprb)    :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_2
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='UKCA_SET_DIURNAL_OX_COL'
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_2, ModuleName//':'//RoutineName)
 
 ! get mapping from theta_field to proper x*y. Field is 1 column here!
 location = ix + ((jy - 1)*ukca_config%row_length)
@@ -246,7 +244,7 @@ CASE ('HO2 ')
   ho2_offline_diag(location,:) = field(:)
 END SELECT
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_2)
 RETURN
 END SUBROUTINE ukca_set_diurnal_ox_col
 
@@ -290,11 +288,11 @@ REAL            :: tan_decls                   ! TAN(solar declination)
 REAL            :: hs(row_length,rows)         ! half day length (radians)
 REAL            :: cos_hs(row_length,rows)     ! cos of hs
 
-REAL(KIND=jprb) :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_3
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='UKCA_INT_COSZ'
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_3, ModuleName//':'//RoutineName)
 
 decls = ASIN(sindec)
 
@@ -330,7 +328,7 @@ intcosza = RESHAPE(int_zenith_angle,[row_length*rows])
 cosza = RESHAPE(cos_zenith_angle,[row_length*rows])
 daylength1d = RESHAPE(daylength,[row_length*rows])
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_3)
 RETURN
 END SUBROUTINE ukca_int_cosz
 
@@ -345,15 +343,15 @@ SUBROUTINE dealloc_diurnal_oxidant()
 IMPLICIT NONE
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName = 'DEALLOC_DIURNAL_OXIDANT'
-REAL(KIND=jprb) :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_4
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_4, ModuleName//':'//RoutineName)
 
 IF (ALLOCATED(daylength1d)) DEALLOCATE(daylength1d)
 IF (ALLOCATED(cosza))       DEALLOCATE(cosza)
 IF (ALLOCATED(intcosza))    DEALLOCATE(intcosza)
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_4)
 
 END SUBROUTINE dealloc_diurnal_oxidant
 END MODULE ukca_diurnal_oxidant

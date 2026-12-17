@@ -178,8 +178,8 @@ USE ukca_constants,          ONLY:                                             &
 
 USE ukca_um_legacy_mod,      ONLY: vkman, gg => g
 USE ukca_config_constants_mod, ONLY: rmol
-USE parkind1,                ONLY: jprb, jpim
-USE yomhook,                 ONLY: lhook, dr_hook
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 USE ereport_mod,             ONLY: ereport
 USE errormessagelength_mod,  ONLY: errormessagelength
 
@@ -246,9 +246,7 @@ REAL, PARAMETER :: r_null = 1.0e50           ! Null resist to depos (1/r_null~0)
 REAL :: bl_l                                  ! Boundary layer height divided by
                                               ! Monin-Obukhov length
 
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
-REAL(KIND=jprb)               :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='UKCA_AEROD'
 
@@ -265,7 +263,7 @@ INTEGER :: icode
 !     The values of d0 will be used to flag those species
 !     that dry deposit
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
 IF (first) THEN
   ALLOCATE(d0(jpdd))
   d0(:) = -1.0
@@ -794,7 +792,7 @@ DO j = 1, ndepd
   END IF
 END DO
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 RETURN
 END SUBROUTINE ukca_aerod
 END MODULE ukca_aerod_mod

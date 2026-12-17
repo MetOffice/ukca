@@ -51,8 +51,8 @@
 
 MODULE ukca_environment_req_mod
 
-USE yomhook,             ONLY: lhook, dr_hook
-USE parkind1,            ONLY: jprb, jpim
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 
 USE ukca_fieldname_mod,  ONLY: maxlen_fieldname,                               &
   fldname_sin_declination,                                                     &
@@ -342,8 +342,6 @@ CHARACTER(LEN=maxlen_fieldname), ALLOCATABLE, TARGET, SAVE ::                  &
                                              ! spatial + photol species reals
 
 ! Dr Hook parameters
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
 
 CHARACTER(LEN=*), PARAMETER :: ModuleName='UKCA_ENVIRONMENT_REQ_MOD'
 
@@ -441,10 +439,10 @@ LOGICAL :: l_req_emiss
 CHARACTER(LEN=maxlen_fieldname) :: use_fldname = ''
 
 ! Dr Hook
-REAL(KIND=jprb) :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_1
 CHARACTER(LEN=*), PARAMETER :: RoutineName = 'INIT_ENVIRONMENT_REQ'
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
 
 error_code = 0
 IF (PRESENT(error_message)) error_message = ''
@@ -462,7 +460,7 @@ IF ((.NOT. ukca_config%l_ukca_chem) .AND. (.NOT. ukca_config%l_ukca_mode)) THEN
   ALLOCATE(environ_field_ptrs(0))
   ALLOCATE(l_environ_field_available(0))
   l_environ_req_available = .TRUE.
-  IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+  IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
   RETURN
 END IF
 
@@ -1039,8 +1037,8 @@ IF (.NOT. ukca_config%l_ukca_emissions_off) THEN
         IF (PRESENT(error_message)) error_message =                            &
           'Unexpected number of dust emissions required'
         IF (PRESENT(error_routine)) error_routine = RoutineName
-        IF (lhook)                                                             &
-          CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+        IF (lprof_ukca)                                                        &
+          CALL vernier_stop(vnr_handle_1)
         RETURN
       END IF
     END IF
@@ -1729,7 +1727,7 @@ IF (n > n_max) THEN
     'Number of required environment fields (', n,                              &
     ') exceeds maximum: n_max = ', n_max
   IF (PRESENT(error_routine)) error_routine = RoutineName
-  IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+  IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
   RETURN
 END IF
 
@@ -1755,7 +1753,7 @@ l_environ_field_available(:) = .FALSE.
 ! Set public flag to show availability of environment fields requirement
 l_environ_req_available = .TRUE.
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 RETURN
 END SUBROUTINE init_environment_req
 
@@ -1880,10 +1878,10 @@ CHARACTER(LEN=maxlen_procname), OPTIONAL, INTENT(OUT) :: error_routine
 
 ! Local variables
 ! Dr Hook
-REAL(KIND=jprb) :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_2
 CHARACTER(LEN=*), PARAMETER :: RoutineName = 'UKCA_GET_ENVGROUP_VARLISTS'
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_2, ModuleName//':'//RoutineName)
 
 error_code = 0
 IF (PRESENT(error_message)) error_message = ''
@@ -1912,7 +1910,7 @@ IF (.NOT. l_environ_req_available) THEN
   IF (PRESENT(varnames_landpft_real_ptr)) NULLIFY(varnames_landpft_real_ptr)
   IF (PRESENT(varnames_fullhtphot_real_ptr))                                   &
     NULLIFY(varnames_fullhtphot_real_ptr)
-  IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+  IF (lprof_ukca) CALL vernier_stop(vnr_handle_2)
   RETURN
 END IF
 
@@ -2040,7 +2038,7 @@ IF (PRESENT(varnames_fullhtphot_real_ptr)) THEN
   varnames_fullhtphot_real_ptr => environ_field_varnames_fullhtphot_real
 END IF
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_2)
 RETURN
 END SUBROUTINE ukca_get_envgroup_varlists
 
@@ -2065,10 +2063,10 @@ INTEGER :: n
 INTEGER :: i
 
 ! Dr Hook
-REAL(KIND=jprb) :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_3
 CHARACTER(LEN=*), PARAMETER :: RoutineName = 'SETUP_ENVGROUP_VARLIST'
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_3, ModuleName//':'//RoutineName)
 
 n_req = SIZE(environ_field_varnames)
 
@@ -2088,7 +2086,7 @@ DO i = 1, n_req
   END IF
 END DO
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_3)
 RETURN
 END SUBROUTINE setup_envgroup_varlist
 
@@ -2113,10 +2111,10 @@ INTEGER :: i
 LOGICAL :: found
 
 ! Dr Hook
-REAL(KIND=jprb) :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_4
 CHARACTER(LEN=*), PARAMETER :: RoutineName = 'ENVIRON_FIELD_INDEX'
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_4, ModuleName//':'//RoutineName)
 
 environ_field_index = 0
 IF (l_environ_req_available) THEN
@@ -2129,7 +2127,7 @@ IF (l_environ_req_available) THEN
   IF (found) environ_field_index = i
 END IF
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_4)
 RETURN
 END FUNCTION environ_field_index
 
@@ -2164,10 +2162,10 @@ LOGICAL, POINTER, OPTIONAL, INTENT(OUT) :: availability_ptr(:)
 INTEGER :: i
 
 ! Dr Hook
-REAL(KIND=jprb) :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_5
 CHARACTER(LEN=*), PARAMETER :: RoutineName = 'CHECK_ENVIRONMENT_AVAILABILITY'
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_5, ModuleName//':'//RoutineName)
 
 IF (l_environ_req_available) THEN
 
@@ -2192,7 +2190,7 @@ ELSE
   IF (PRESENT(availability_ptr)) NULLIFY(availability_ptr)
 END IF
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_5)
 RETURN
 END SUBROUTINE check_environment_availability
 
@@ -2215,10 +2213,10 @@ CHARACTER(LEN=*), INTENT(IN) :: varname
 INTEGER :: i
 
 ! Dr hook
-REAL(KIND=jprb) :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_6
 CHARACTER(LEN=*), PARAMETER :: RoutineName = 'ENVIRON_FIELD_AVAILABLE'
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_6, ModuleName//':'//RoutineName)
 
 environ_field_available = .FALSE.
 
@@ -2233,7 +2231,7 @@ IF ( l_environ_req_available ) THEN
   ! If we are here the supplied varname does not match any required env field
 END IF
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_6)
 RETURN
 END FUNCTION environ_field_available
 
@@ -2306,10 +2304,10 @@ LOGICAL :: l_print_photol_rates_table              ! T if photol_rates summary
                                                    ! table needs printing
 
 ! Dr Hook
-REAL(KIND=jprb) :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_7
 CHARACTER(LEN=*), PARAMETER :: RoutineName = 'PRINT_ENVIRONMENT_SUMMARY'
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_7, ModuleName//':'//RoutineName)
 
 error_code_ptr = 0
 IF (PRESENT(error_message)) error_message = ''
@@ -2322,8 +2320,8 @@ IF (SIZE(environ_ptrs) /= SIZE(environ_field_varnames)) THEN
     WRITE(error_message, '(A)')                                                &
       'Size of environ_ptrs does not match no. of required environment fields'
   IF (PRESENT(error_routine)) error_routine = RoutineName
-  IF (lhook)                                                                   &
-    CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+  IF (lprof_ukca)                                                              &
+    CALL vernier_stop(vnr_handle_7)
   RETURN
 END IF
 
@@ -2463,8 +2461,8 @@ DO i = 1, SIZE(environ_field_varnames)
         'Missing pointer for environmental driver field ',                     &
         environ_field_varnames(i)
     IF (PRESENT(error_routine)) error_routine = RoutineName
-    IF (lhook)                                                                 &
-      CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+    IF (lprof_ukca)                                                            &
+      CALL vernier_stop(vnr_handle_7)
     RETURN
   END IF
 
@@ -2566,8 +2564,8 @@ IF (l_print_photol_rates_table) THEN
           'Missing pointer for environmental driver field ',                   &
           environ_field_varnames(i)
       IF (PRESENT(error_routine)) error_routine = RoutineName
-      IF (lhook)                                                               &
-        CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+      IF (lprof_ukca)                                                          &
+        CALL vernier_stop(vnr_handle_7)
       RETURN
     END IF
 
@@ -2607,8 +2605,8 @@ IF (l_print_logicals_table) THEN
           'Missing pointer for environmental driver field ',                   &
           environ_field_varnames(i)
       IF (PRESENT(error_routine)) error_routine = RoutineName
-      IF (lhook)                                                               &
-        CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+      IF (lprof_ukca)                                                          &
+        CALL vernier_stop(vnr_handle_7)
       RETURN
     END IF
 
@@ -2616,7 +2614,7 @@ IF (l_print_logicals_table) THEN
 
 END IF
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_7)
 RETURN
 END SUBROUTINE print_environment_summary
 
@@ -2637,10 +2635,10 @@ IMPLICIT NONE
 
 ! Local variables
 ! Dr Hook
-REAL(KIND=jprb) :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_8
 CHARACTER(LEN=*), PARAMETER :: RoutineName = 'CLEAR_ENVIRONMENT_REQ'
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_8, ModuleName//':'//RoutineName)
 
 IF (ALLOCATED(environ_field_varnames)) DEALLOCATE(environ_field_varnames)
 
@@ -2681,7 +2679,7 @@ IF (ALLOCATED(l_environ_field_available)) DEALLOCATE(l_environ_field_available)
 
 l_environ_req_available = .FALSE.
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_8)
 RETURN
 END SUBROUTINE clear_environment_req
 

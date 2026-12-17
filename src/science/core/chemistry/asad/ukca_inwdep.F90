@@ -45,8 +45,8 @@ USE asad_mod,             ONLY: kd298, k298, ddhr, dhr,                        &
 USE ukca_chem_defs_mod,   ONLY: henry_defs
 USE ukca_chem_offline,    ONLY: henry_defs_const, nwet_constant
 USE ukca_config_specification_mod, ONLY: ukca_config
-USE parkind1, ONLY: jprb, jpim
-USE yomhook, ONLY: lhook, dr_hook
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 USE ereport_mod, ONLY: ereport
 USE errormessagelength_mod, ONLY: errormessagelength
 
@@ -57,13 +57,11 @@ INTEGER            :: ns       ! Loop variable
 
 CHARACTER (LEN=errormessagelength) :: cmessage ! String for error message
 
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
-REAL(KIND=jprb)               :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='UKCA_INWDEP'
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
 
 !       Use module to define Henry constants
 
@@ -96,7 +94,7 @@ IF (ukca_config%l_ukca_offline .OR. ukca_config%l_ukca_offline_be) THEN
   END IF
 END IF
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 RETURN
 END SUBROUTINE ukca_inwdep
 END MODULE ukca_inwdep_mod

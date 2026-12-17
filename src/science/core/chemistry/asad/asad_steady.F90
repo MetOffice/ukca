@@ -77,8 +77,8 @@ USE asad_mod,               ONLY:  deriv, y, rk, peps,                         &
                                    nspho2, nspno, nspn, nss_o3p,               &
                                    nss_o1d, nss_n, nss_h,                      &
                                    o3p_in_ss, n_in_ss, h_in_ss
-USE parkind1, ONLY: jprb, jpim
-USE yomhook, ONLY: lhook, dr_hook
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 
 
 IMPLICIT NONE
@@ -106,15 +106,13 @@ REAL :: ssden(kl)
 REAL :: dssnum(kl,4)
 REAL :: dssden(kl,4)
 
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
-REAL(KIND=jprb)               :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='ASAD_STEADY'
 
 !
 ! Set up loops correctly
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
 
 ! Initialise DERIV this timestep, first done in ASAD_INIT
 deriv(:,:,:) = 1.0
@@ -318,7 +316,7 @@ IF (h_in_ss) THEN
   END WHERE
 END IF
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 RETURN
 END SUBROUTINE asad_steady
 END MODULE asad_steady_mod

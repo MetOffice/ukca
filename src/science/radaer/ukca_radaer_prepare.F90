@@ -42,8 +42,8 @@ SUBROUTINE ukca_radaer_prepare(                                                &
       ukca_modal_number )
 
 USE chemistry_constants_mod, ONLY: boltzmann
-USE parkind1, ONLY: jpim, jprb
-USE yomhook,  ONLY: lhook, dr_hook
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 
 IMPLICIT NONE
 
@@ -100,13 +100,11 @@ INTEGER :: i,                                                                  &
         profile
 INTEGER :: this_cpnt
 
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
-REAL(KIND=jprb)               :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='UKCA_RADAER_PREPARE'
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName, zhook_in, zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
 
 
 
@@ -175,7 +173,7 @@ DO j = 1, n_ukca_mode
 
 END DO ! j
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName, zhook_out, zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 
 RETURN
 END SUBROUTINE ukca_radaer_prepare

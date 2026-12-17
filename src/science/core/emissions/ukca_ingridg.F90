@@ -56,8 +56,8 @@ SUBROUTINE ukca_ingridg(nbins,mbsmall,mblarge,mbmid,mblo,mbhi)
 !     LGMGRID  : Diff. in logarithms of masses of limits of each bin
 !-----------------------------------------------------------------------
 
-USE yomhook, ONLY: lhook, dr_hook
-USE parkind1, ONLY: jprb, jpim
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
 
 ! Subroutine interface
@@ -73,13 +73,11 @@ INTEGER :: jv
 REAL    :: lgmrange
 REAL    :: lgmgrid
 
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
-REAL(KIND=jprb)               :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='UKCA_INGRIDG'
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
 
 lgmrange=LOG(mblarge)-LOG(mbsmall)
 DO jv=1,nbins+1
@@ -91,7 +89,7 @@ DO jv=1,nbins
   mbmid(jv)=EXP(0.5*LOG(mblo(jv)*mbhi(jv))) ! geometric mean
 END DO
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 RETURN
 END SUBROUTINE ukca_ingridg
 END MODULE ukca_ingridg_mod

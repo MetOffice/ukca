@@ -9,8 +9,8 @@
 ! *****************************COPYRIGHT*******************************
 MODULE acssrw_mod
 
-USE parkind1, ONLY: jprb, jpim
-USE yomhook, ONLY: lhook, dr_hook
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
 
 
@@ -39,8 +39,8 @@ CHARACTER(LEN=*), PARAMETER, PRIVATE :: ModuleName='ACSSRW_MOD'
 
 CONTAINS
 SUBROUTINE acssrw(tc,jw,jpwav,ao2sr)
-USE parkind1, ONLY: jprb, jpim
-USE yomhook, ONLY: lhook, dr_hook
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 IMPLICIT NONE
 
 ! Subroutine interface
@@ -71,15 +71,13 @@ REAL, SAVE :: logsr(jpwavesr, no2col)
 REAL, SAVE :: o2col(no2col)
 REAL, SAVE :: logo2col(no2col)
 
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
-REAL(KIND=jprb)               :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='ACSSRW'
 
 
 ! Main block: Initialize data upon first entry
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
 IF (first) THEN
   sr(:,1) = [                                                                  &
     2.0596e-19,1.3273e-19,6.6113e-20,5.1048e-20,4.5025e-20,1.4983e-20,         &
@@ -199,7 +197,7 @@ IF ( (jw >= 46) .AND. (jw <= 62) ) THEN
     EXP((1.0 - frac) * logsr(j,jo2) + frac * logsr(j,jo2 + 1))
 
 END IF
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 RETURN
 END SUBROUTINE acssrw
 END MODULE acssrw_mod

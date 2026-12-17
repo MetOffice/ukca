@@ -55,7 +55,6 @@ SUBROUTINE ukca_aero_tracer_init()
 
 USE ereport_mod,               ONLY: ereport
 USE errormessagelength_mod,    ONLY: errormessagelength
-USE parkind1,                  ONLY: jprb, jpim
 USE ukca_tracers_mod,          ONLY: all_tracers_names, n_tracers
 
 USE ukca_config_specification_mod, ONLY: glomap_variables
@@ -67,8 +66,8 @@ USE ukca_mode_setup,           ONLY: nmodes, mode_names, cp_su, cp_cl,         &
 USE ukca_um_legacy_mod,        ONLY: mype
 USE umprintmgr,                ONLY: umprint, ummessage, printstatus,          &
                                      prstatus_diag
-USE yomhook,                   ONLY: lhook, dr_hook
-USE parkind1,                  ONLY: jprb, jpim
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 
 IMPLICIT NONE
 
@@ -83,13 +82,11 @@ LOGICAL :: tracer_belongs
 #endif
 CHARACTER(LEN=errormessagelength) :: cmessage   ! error message
 
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
-REAL(KIND=jprb)               :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: routinename='UKCA_AERO_TRACER_INIT'
 
-IF (lhook) CALL dr_hook(modulename//':'//routinename,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_1, modulename//':'//routinename)
 
 ! Allocate the nmr_index and initialise to
 ! zero. Zero inidicates that a mode
@@ -197,7 +194,7 @@ IF (printstatus >= prstatus_diag .AND. mype == 0) THEN
   END DO
 END IF
 
-IF (lhook) CALL dr_hook(modulename//':'//routinename,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 
 RETURN
 END SUBROUTINE ukca_aero_tracer_init
@@ -211,8 +208,8 @@ INTEGER FUNCTION arrayloc(ch_arr,ch_test)
 ! if it isn't return -99
 ! Note that the match is case sensitive but ignores
 ! all leading and trailing white space
-USE yomhook,              ONLY: lhook, dr_hook
-USE parkind1,             ONLY: jprb, jpim
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 
 IMPLICIT NONE
 
@@ -220,13 +217,11 @@ INTEGER :: i
 CHARACTER(LEN=*),INTENT(IN) :: ch_arr(:)
 CHARACTER(LEN=*),INTENT(IN) :: ch_test
 
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
-REAL(KIND=jprb)               :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_2
 
 CHARACTER(LEN=*), PARAMETER :: routinename='ARRAYLOC'
 
-IF (lhook) CALL dr_hook(modulename//':'//routinename,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_2, modulename//':'//routinename)
 
 ! Start with default value
 arrayloc = -99
@@ -238,7 +233,7 @@ find_arrayloc : DO i = 1, SIZE (ch_arr)
   END IF
 END DO find_arrayloc
 
-IF (lhook) CALL dr_hook(modulename//':'//routinename,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_2)
 
 END FUNCTION arrayloc
 

@@ -38,8 +38,8 @@ SUBROUTINE ukca_solang (sindec, t, dt, eqt, sinlat, coslat, longit,            &
                         k, cosz)
 
 USE ukca_constants, ONLY: rsec_per_day, pi, pi_over_180
-USE yomhook, ONLY: lhook, dr_hook
-USE parkind1, ONLY: jprb, jpim
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 
 IMPLICIT NONE
 
@@ -70,15 +70,13 @@ REAL             :: difsin    ! A difference-of-sines intermediate value
 REAL             :: trad      ! Start and length of timestep (T & DT)
 REAL             :: dtrad     ! converted to radians after midday GMT
 
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
-REAL(KIND=jprb)               :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='UKCA_SOLANG'
 
 REAL :: cosdec
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
 trad  =  t * s2r - pi
 dtrad = dt * s2r
 cosdec = SQRT(1.0 - sindec**2)
@@ -91,7 +89,7 @@ DO j = 1, k
   cosz(j) = difsin*coscos/dtrad + sinsin
 END DO
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 RETURN
 END SUBROUTINE ukca_solang
 END MODULE ukca_solang_mod

@@ -113,8 +113,8 @@ USE ukca_radaer_lfric_saved_mod,       ONLY: ukca_radaer_lfric
 
 USE ukca_radaer_prepare_mod,           ONLY: ukca_radaer_prepare
 
-USE parkind1,                          ONLY: jpim, jprb
-USE yomhook,                           ONLY: lhook, dr_hook
+USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
+USE vernier_timing_mod, ONLY: lprof_ukca
 
 IMPLICIT NONE
 
@@ -275,12 +275,10 @@ LOGICAL :: l_soluble( nmodes )
 
 ! -----------------------------------------------------------------
 
-INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
-INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
-REAL(KIND=jprb)               :: zhook_handle
+INTEGER(KIND=vik) :: vnr_handle_1
 CHARACTER(LEN=*),   PARAMETER :: RoutineName='UKCA_RADAER_LFRIC_INTERFACE'
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName, zhook_in, zhook_handle)
+IF (lprof_ukca) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
 
 !-----------------------------------------------------------------------
 
@@ -920,7 +918,7 @@ IF ( l_aod_ukca_cor_ins .OR. l_aaod_ukca_cor_ins ) THEN
 
 END IF ! Calculate AOD Coarse Insoluble mode
 
-IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName, zhook_out, zhook_handle)
+IF (lprof_ukca) CALL vernier_stop(vnr_handle_1)
 
 END SUBROUTINE ukca_radaer_lfric_interface
 
